@@ -315,6 +315,7 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
  
   <img width="337" height="180" alt="image" src="https://github.com/user-attachments/assets/72034c83-ab70-4212-aa4d-52ceabd9644a" />
 
+  <img width="689" height="531" alt="kotki net" src="https://github.com/user-attachments/assets/2c59a30a-69fc-4b84-a76f-a2ec315b15c4" />
 
 ### 11. Odczytaj historię plików
 
