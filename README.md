@@ -226,6 +226,24 @@ Te 6 przycisków służy do wyrównywania wymiarów dwóch lub więcej elementó
   - Pasek postępu wymaga formularza `frmPostep`. Jeśli go nie ma w dodatku, eksport dalej działa, ale bez paska.
   - Pliki tymczasowe `temp_<nr>.pptx` i `temp_unzip\` są usuwane po eksporcie. Jeśli makro przerwie się w połowie (np. zamkniesz PowerPoint), mogą zostać w folderze wyjściowym.
 
+Wybór co chcemy z prezentacji zapisać i jak (domyślnie PowerPoint nie ma takich opcji).
+
+<img width="355" height="193" alt="image" src="https://github.com/user-attachments/assets/681a957b-3d94-4abf-9140-98dd7d4c84fb" />
+
+po wyborze wybieramy folder zapisu i format zapisu (można wybrać kilka na raz) i jakość
+
+<img width="358" height="168" alt="image" src="https://github.com/user-attachments/assets/82a8677f-fc1b-4351-8006-3aaf0a89e6ab" />
+
+W wypadku wybrania opcji 4 Wypakuj elementy slajdu do folderu -
+
+zostanie stworzony katalog/katalogi o numerze wybranego slajdu/ów+nazwa prezentacji i do niego zostaną wypakowane WSZYSTKIE elementy ze slajdu (nawet te których nie widać, bo na slajdzie są zakryte innymi elementami)
+
+przykład wypakowanego slajdu nr 1:
+
+<img width="967" height="760" alt="image" src="https://github.com/user-attachments/assets/f9db0e87-dbed-48ec-a1ea-736515733a0c" />
+  
+Wypakowuje wideo, audio, animacje gif, obrazki, tekst, kształty jako png.
+
 ### 8. Eksportuj Do Wideo MP4
 
 - **Co robi:** Sprawdza całą prezentację i, jeśli jest bezpiecznie, otwiera wbudowane okno eksportu PowerPointa do MP4.
@@ -294,6 +312,9 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
   - Nadpisuje schowek. To jest celowe, ale stracisz to, co miałeś wcześniej w schowku.
   - Nie pokazuje danych dla obiektów we wzorcu ani w notatkach. Działa tylko na bieżącym slajdzie.
   - Nie eksportuje danych do pliku. Do tego służy Historia plików.
+ 
+  <img width="337" height="180" alt="image" src="https://github.com/user-attachments/assets/72034c83-ab70-4212-aa4d-52ceabd9644a" />
+
 
 ### 11. Odczytaj historię plików
 
