@@ -1,10 +1,8 @@
-
 <img width="1920" height="171" alt="PowerPoint 2019 Moje Makra8" src="https://github.com/user-attachments/assets/554d480c-cbec-4d7b-8c70-1a999fb3d5c8" />
 
+# PowerPoint - DODATKI (Moje Makra)
 
-# PowerPoint — DODATKI (Moje Makra)
-
-Dodatki VBA do PowerPointa: wstążka **Moje Makra** z 26 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści i porządkowania slajdów...
+Dodatki VBA do PowerPointa: wstążka **Moje Makra** z 26 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła i tworzenia slajdów z folderu.
 
 Działa na Windows. Testowane na PowerPoint 2019.
 
@@ -27,6 +25,7 @@ Działa na Windows. Testowane na PowerPoint 2019.
 - [6. Siatka i widok](#6-siatka-i-widok)
 - [7. Formatuj i tło slajdu](#7-formatuj-i-tło-slajdu)
 - [8. Logo, elementy, spis treści, wzorzec](#8-logo-elementy-spis-treści-wzorzec)
+- [9. Formatuj tło i slajdy z folderu](#9-formatuj-tło-i-slajdy-z-folderu)
 - [Czego nie da się zrobić: limity ogólne](#czego-nie-da-się-zrobić-limity-ogólne)
 - [Uwagi dla deweloperów](#uwagi-dla-deweloperów)
 
@@ -70,6 +69,8 @@ Kilka przycisków niszczy dane w sposób nieodwracalny albo trudny do cofnięcia
 - **Eksportuj Do Wideo MP4** może usunąć przejścia ze wszystkich slajdów.
 - **Znajdź i Zamień Tekst** zmienia tekst w całej prezentacji, także we wzorcach.
 - **Logo Wszędzie / Usuń Tło / Siatka** usuwają kształty po nazwie.
+- **Utwórz Slajdy z Folderu** w trybie Utwórz od nowa usuwa wszystkie istniejące slajdy. Domyślny przycisk w oknie wyboru to Tak, więc sam Enter usuwa wszystko.
+- **Utwórz Spis Treści** usuwa całe stare slajdy spisu i buduje je od nowa. Wszystko, co dopisałeś ręcznie na slajdzie spisu, zniknie.
 
 Zasada: przed tymi operacjami zrób kopię pliku (Ctrl+C, Ctrl+V w Eksploratorze plików) i pracuj na kopii. Cofnij (Ctrl+Z) nie zawsze przywróci wszystko, a w przypadku tła i przejść cofnięcie jest zawodne.
 
@@ -105,6 +106,8 @@ Kolejność przycisków na wstążce **Moje Makra**, od lewej do prawej:
 | 22 | Lista Elementów | Wspólny mechanizm `WypakujElementySlajdu` |
 | 23 | Utwórz Spis Treści | `UtworzSpisTresci` |
 | 24 | Wzorzec Slajdów | `PrzejdzDoWidokuWzorcaSlajdow` |
+| 25 | Formatuj Tło | `FormatujTlo` |
+| 26 | Utwórz Slajdy z Folderu | `UtworzSlajdyZFolderu` |
 
 Poniżej każdy przycisk jest opisany osobno, w tej samej kolejności: co robi, jak użyć, co się stanie i czego się nie da.
 
@@ -242,7 +245,7 @@ zostanie stworzony katalog/katalogi o numerze wybranego slajdu/ów+nazwa prezent
 przykład wypakowanego slajdu nr 1:
 
 <img width="967" height="760" alt="image" src="https://github.com/user-attachments/assets/f9db0e87-dbed-48ec-a1ea-736515733a0c" />
-  
+
 Wypakowuje wideo, audio, animacje gif, obrazki, tekst, kształty jako png.
 
 ### 8. Eksportuj Do Wideo MP4
@@ -313,7 +316,7 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
   - Nadpisuje schowek. To jest celowe, ale stracisz to, co miałeś wcześniej w schowku.
   - Nie pokazuje danych dla obiektów we wzorcu ani w notatkach. Działa tylko na bieżącym slajdzie.
   - Nie eksportuje danych do pliku. Do tego służy Historia plików.
- 
+
   <img width="337" height="180" alt="image" src="https://github.com/user-attachments/assets/72034c83-ab70-4212-aa4d-52ceabd9644a" />
 
   <img width="689" height="531" alt="kotki net" src="https://github.com/user-attachments/assets/2c59a30a-69fc-4b84-a76f-a2ec315b15c4" />
@@ -434,7 +437,7 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
   4. Wybierz kolor linii: wpisz cyfrę 1-10. Domyślnie 5, czyli żółty.
   5. Wybierz grubość linii w px: wpisz numer 1-6 albo wartość w px, np. `2.5`. Domyślnie 5, czyli 4 px.
   6. Siatka pojawi się na slajdzie.
-- **Preset siatki:** 1 - 3x2 (domyślna), 2 - 2x2, 3 - 3x3, 4 - 4x2, 5 - 4x3, 6 - 4x4, 7 - 6x3, 8 - 8x4, 9 - 12x6, 10 - 16x9, 11 - 32x18. Własny układ rozumie `5x3`, `5 x 3`, `5*3`, `5×3`.
+- **Preset siatki:** 1 - 3x2 (domyślna), 2 - 2x2, 3 - 3x3, 4 - 4x2, 5 - 4x3, 6 - 4x4, 7 - 6x3, 8 - 8x4, 9 - 12x6, 10 - 16x9, 11 - 32x18. Własny układ rozumie `5x3`, `5 x 3`, `5*3`, `5x3` z znakiem mnożenia.
 - **Kolory:** 1 - Czerwony (220,50,50), 2 - Niebieski (0,120,215), 3 - Zielony (30,150,70), 4 - Pomarańczowy (235,120,0), 5 - Żółty (255,220,0), 6 - Biały, 7 - Fioletowy, 8 - Cyjan, 9 - Szary, 10 - Czarny.
 - **Grubość:** 1 - 1 px, 2 - 1,5 px, 3 - 2 px, 4 - 3 px, 5 - 4 px (domyślnie), 6 - 6 px. Własna wartość od 0 do 100 px. Przeliczenie px na punkty: `pt = px * 0.75` (przy 96 DPI).
 - **Jak działa:** Najpierw usuwa starą siatkę z tego slajdu (kształty o nazwie `SiatkaWierzch`). Potem dodaje linie `AddLine` dla każdej wewnętrznej linii pionowej i poziomej. Każda linia ma kolor, grubość i przezroczystość 0.35. Każda linia jest wysyłana na wierzch (`BringToFront`).
@@ -493,7 +496,7 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
   - Otwieranie efektów tekstowych przez `SendKeys "+{F10}u"` jest kruche. Zależy od polskiej wersji menu kontekstowego i od tego, co jest pod klawiszem `u`. Przy innej wersji językowej albo innym układzie menu naciśnie zły element.
   - Bez zaznaczenia pokaże: Zaznacz obraz lub pole tekstowe na slajdzie. Natomiast procedura kształtu i okienka bez zaznaczenia nic nie robi, bez komunikatu.
   - Błędy w procedurze kształtu i okienka są ukrywane przez `On Error Resume Next`, więc jeśli dialog się nie otworzy, nie dowiesz się dlaczego.
-  - Nie formatuje tła slajdu. Do tła służy następny przycisk, Obrazek Jako Tło.
+  - Nie formatuje tła slajdu. Do tła służy następny przycisk, Obrazek Jako Tło, oraz przycisk 25 Formatuj Tło w sekcji 9.
 
 ### 19. Obrazek Jako Tło
 
@@ -601,27 +604,33 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
 
 ### 23. Utwórz Spis Treści
 
-- **Co robi:** Tworzy na pozycji 1 slajd Spis treści z numerowaną listą tytułów wszystkich slajdów, z hiperłączami do tych slajdów i przyciskiem Odśwież.
-- **Jak użyć:** Kliknij przycisk. Pojawi się slajd Spis treści na początku. W pokazie slajdów kliknij tytuł na liście, żeby przejść do slajdu. Żeby odświeżyć spis po zmianie tytułów albo kolejności, kliknij przycisk Odśwież spis treści na slajdzie spisu (w pokazie) albo kliknij przycisk Utwórz Spis Treści na wstążce.
+- **Co robi:** Tworzy na początku prezentacji 1 albo więcej slajdów Spis treści z numerowaną listą tytułów wszystkich pozostałych slajdów, z hiperłączami do tych slajdów i przyciskiem Odśwież. Przy dużej liczbie slajdów sam dzieli spis na kolumny i na kolejne slajdy spisu.
+- **Jak użyć:** Kliknij przycisk. Pojawią się slajdy spisu na początku. W pokazie slajdów kliknij tytuł na liście, żeby przejść do slajdu. Żeby odświeżyć spis po zmianie tytułów albo kolejności, kliknij przycisk Odśwież spis treści na pierwszym slajdzie spisu (w pokazie) albo kliknij przycisk Utwórz Spis Treści na wstążce.
 - **Jak działa:**
-  - Jeśli slajd 1 ma tytuł `Spis treści`, używa go ponownie. W przeciwnym razie wstawia nowy slajd w układzie Tylko tytuł na pozycji 1. Pozostałe slajdy przesuwają się o jeden.
-  - Usuwa stary kształt listy `TOC_Lista` i stary przycisk `TOC_Odswiez`, żeby nie duplikować przy ponownym uruchomieniu.
-  - Buduje listę: dla każdego slajdu poza spisem bierze tytuł z kształtu tytułu (pierwsza linia) albo, jeśli tytułu nie ma, z pierwszego kształtu z tekstem (pierwsza linia, obcięta do 70 znaków + `...`), albo `Slajd X (bez tytułu)`.
-  - Format listy: `01.  Tytuł`, jedna linia na slajd. Pole tekstowe jest na pozycji 50,110, szerokość to szerokość slajdu minus 100, wysokość to wysokość slajdu minus 180. Czcionka Calibri 18, odstęp po akapicie 8, kolor niebieski RGB(5,99,193).
+  - Najpierw zbiera wpisy PRZED usunięciem starego spisu. Dla każdego slajdu, który nie jest spisem, zapisuje `SlideID` i tytuł w formacie `01.  Tytuł`.
+  - Potem usuwa WSZYSTKIE stare slajdy spisu, od końca. Stary spis rozpoznaje po tagu `TOC_Spis = 1` albo po kształcie o nazwie `TOC_Lista*` lub `TOC_Odswiez` (funkcja `CzyToSpis`). Nie rozpoznaje go po tytule.
+  - Parametry układu: margines lewy 50, prawy 50, góra 110, rezerwa dolna 70 na przycisk, odstęp między kolumnami 30. Szerokość użyteczna to szerokość slajdu minus 100, wysokość użyteczna to wysokość slajdu minus 110 minus 70.
+  - Wybiera układ: próbuje po kolei 1 kolumnę z Calibri 18, 2 kolumny z Calibri 16, 3 kolumny z Calibri 14. Bierze najmniejszą liczbę kolumn, która mieści wszystko na 1 slajdzie spisu (funkcja `PoliczSlajdy`). Jeśli żaden układ nie mieści się na 1 slajdzie, zostaje przy 3 kolumnach i 14 pt i tworzy więcej slajdów spisu.
+  - Szerokość kolumny: `(szerokość użyteczna - (liczba kolumn - 1) * 30) / liczba kolumn`.
+  - Najpierw tworzy WSZYSTKIE slajdy spisu, żeby indeksy docelowe były stabilne. Wstawia je na pozycjach 1 do N w układzie Tylko tytuł, z tagiem `TOC_Spis = 1`. Pierwszy ma tytuł `Spis treści`, kolejne `Spis treści (cd.)`. Tytuł ma czcionkę Calibri.
+  - Potem wypełnia slajdy kolumna po kolumnie. Dla każdej kolumny dopasowuje, ile kolejnych wpisów się zmieści (funkcja `DopasujDoKolumny`), i tworzy osobne pole tekstowe o nazwie `TOC_Lista_<nr slajdu spisu>_<nr kolumny>`, na pozycji `50 + (kolumna - 1) * (szerokość kolumny + 30)`, góra 110, szerokość kolumny, wysokość użyteczna. Pole ma `WordWrap = True`, `AutoSize = ppAutoSizeNone`, marginesy 0.
+  - Buduje listę: dla każdego slajdu poza spisem bierze tytuł z kształtu tytułu (pierwsza linia) albo, jeśli tytułu nie ma, z pierwszego kształtu z tekstem (pierwsza linia, obcięta do 80 znaków + `...`), albo `Slajd X (bez tytułu)`.
+  - Format wpisu: `01.  Tytuł`, jeden akapit na slajd. Czcionka Calibri w wybranym rozmiarze 18, 16 albo 14, odstęp po akapicie 6, kolor niebieski RGB(5,99,193).
   - Każdy akapit dostaje hiperłącze do slajdu docelowego (`SubAddress = SlideID,SlideIndex,Nazwa bez przecinków`).
-  - Przycisk Odśwież to zaokrąglony prostokąt w prawym dolnym rogu (170x32), z tekstem Odśwież spis treści, białym pogrubionym 12, wypełnieniem niebieskim. Kliknięcie w pokazie woła makro `UtworzSpisTresci`.
-  - Na końcu pokazuje komunikat: Spis treści gotowy. Znaleziono slajdów: N.
+  - Przycisk Odśwież jest tylko na pierwszym slajdzie spisu. To zaokrąglony prostokąt w prawym dolnym rogu (170x32, pozycja: szerokość slajdu minus 210, wysokość slajdu minus 50), z tekstem Odśwież spis treści, białym pogrubionym 12, wypełnieniem niebieskim. Kliknięcie w pokazie woła makro `UtworzSpisTresci`.
+  - Na końcu pokazuje komunikat: Spis treści gotowy. Wpisów: N, kolumn: K, slajdów spisu: M.
 - **Limity / czego nie da się:**
-  - Nie aktualizuje się sam. To zwykły slajd, nie pole automatyczne. Po zmianie tytułu, dodaniu albo usunięciu slajdu musisz kliknąć Odśwież albo uruchomić makro ponownie.
-  - Nie ma paginacji ani dwóch kolumn. Przy wielu slajdach lista może wyjść poza slajd. Czcionka jest stała 18, pole tekstowe ma stałą wysokość. Nie ma automatycznego zmniejszania.
+  - Nie aktualizuje się sam. To zwykłe slajdy, nie pole automatyczne. Po zmianie tytułu, dodaniu albo usunięciu slajdu musisz kliknąć Odśwież albo uruchomić makro ponownie.
+  - Maksymalnie 3 kolumny i minimalna czcionka 14. Poniżej 14 nie schodzi. Jeśli spis nadal się nie mieści, tworzy kolejne slajdy spisu o tytule `Spis treści (cd.)`.
+  - Wysokość wpisu jest szacowana, nie mierzona (funkcja `WysokoscWpisu`: znaki w linii to szerokość kolumny podzielona przez `czcionka * 0.55`, minimum 10 znaków, linie to długość tekstu podzielona przez znaki w linii plus 1, wysokość to linie razy `czcionka * 1.35 + 6`). Przy bardzo długich słowach bez spacji albo szerokich znakach kolumna może wyjść inaczej niż w szacunku.
   - Nie uwzględnia ukrytych slajdów osobno. Ukryte slajdy też trafią do spisu.
   - Nie uwzględnia nazw sekcji ani numerów slajdów. Numeracja to kolejna liczba 01, 02, 03, bez związku z numerem slajdu po wstawieniu spisu.
   - Nie działa przycisk Odśwież w wyeksportowanym PPTX bez makr. PPTX gubi VBA, więc przycisk nic nie zrobi. Działa tylko w pliku z makrami (`.pptm` / `.ppam`) i przy włączonych makrach.
   - Nie działa przycisk Odśwież w widoku edycji tak jak w pokazie. W edycji kliknięcie przycisku zaznacza kształt, a nie uruchamia makro. Odświeżanie w edycji to przycisk na wstążce.
-  - Ręczne poprawki listy znikną po odświeżeniu. Odświeżenie usuwa starą listę i buduje ją od nowa.
+  - Ręczne poprawki spisu znikną po odświeżeniu. Odświeżenie usuwa całe slajdy spisu i buduje je od nowa, więc zniknie też wszystko, co dopisałeś ręcznie na slajdzie spisu.
+  - Slajd o tytule `Spis treści`, ale bez tagu i bez kształtu spisu, nie zostanie potraktowany jako stary spis. Zostanie potraktowany jako zwykły slajd, trafi do listy, a nowy spis zostanie wstawiony przed nim.
   - Nie obsługuje tytułów z przecinkami w nazwie slajdu w sposób, który by je zachował w łączu. Przecinki w nazwie są usuwane z `SubAddress`, żeby nie zepsuć parsowania.
-  - Jeśli pierwszy slajd ma tytuł `Spis treści` z dodatkowymi spacjami albo innym tekstem, makro może utworzyć drugi spis zamiast użyć istniejącego. Porównanie jest dokładne po `Trim`.
-  - Nie działa w pustej prezentacji. Pokaże Prezentacja jest pusta.
+  - Nie działa w pustej prezentacji. Pokaże Prezentacja jest pusta. Jeśli nie ma innych slajdów do wypisania, pokaże Brak innych slajdów do wypisania.
 
 ### 24. Wzorzec Slajdów
 
@@ -637,14 +646,76 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
 
 ---
 
+## 9. Formatuj tło i slajdy z folderu
+
+### 25. Formatuj Tło
+
+- **Co robi:** Otwiera wbudowane okno Formatuj tło dla bieżącego slajdu. Samo nic nie ustawia, tylko otwiera panel, w którym wybierasz tło ręcznie.
+- **Jak użyć:** Przejdź na slajd. Kliknij Formatuj Tło. Pojawi się panel Formatuj tło. Tam wybierasz wypełnienie: pełny kolor, gradient, obrazek, wzór albo teksturę, oraz opcje Ukryj grafikę tła i Zastosuj do wszystkich.
+- **Jak działa:** Woła `Application.CommandBars.ExecuteMso "SlideBackgroundFormatDialog"`. Jeśli to się nie uda, próbuje zapasowego `ExecuteMso "FormatBackground"`. Błędy są ukrywane przez `On Error Resume Next`.
+- **Makro w kodzie:** `FormatujTlo`
+```vba
+Public Sub FormatujTlo()
+    On Error Resume Next
+    Application.CommandBars.ExecuteMso "SlideBackgroundFormatDialog"
+    If Err.Number <> 0 Then
+        Err.Clear
+        Application.CommandBars.ExecuteMso "FormatBackground"
+    End If
+    On Error GoTo 0
+End Sub
+```
+- **Limity / czego nie da się:**
+  - Nie ustawia tła samo. Nie wstawia obrazka jako tła ani nie usuwa tła. Do wstawienia obrazka jako tła służy Obrazek Jako Tło, do usunięcia Usuń Tło.
+  - Nie formatuje zaznaczonego kształtu. To nie jest Formatuj kształt. Do kształtu służy przycisk Formatuj.
+  - Nie ma parametrów ani zapamiętywania. Za każdym razem otwiera ten sam panel.
+  - Jeśli panel się nie otworzy (np. brak fokusu okna albo inny widok), makro wyjdzie cicho, bez komunikatu, przez `On Error Resume Next`.
+  - Nie działa w pokazie slajdów. Działa tylko w widoku edycji.
+
+### 26. Utwórz Slajdy z Folderu
+
+- **Makro w kodzie:** `UtworzSlajdyZFolderu`
+- **Co robi:** Tworzy po jednym slajdzie na każdy obrazek i każde wideo z wybranego folderu, każdy dopasowany do slajdu z zachowaniem proporcji, na czarnym tle. Domyślnie PowerPoint nie ma takiego wsadowego tworzenia slajdów z folderu.
+- **Jak użyć:**
+  1. Kliknij przycisk.
+  2. Wybierz, co zrobić z obecną prezentacją: Tak to 1. Utwórz od nowa (usuń wszystkie istniejące slajdy), Nie to 2. Dołącz do istniejącej (dopisz nowe slajdy na końcu), Anuluj to przerwij bez zmian. Domyślnie wybrana jest opcja 1, więc sam Enter usunie wszystkie slajdy. Przed kliknięciem Tak zrób kopię pliku.
+  3. Wybierz folder w oknie wyboru. Skanowany jest tylko ten folder, bez podfolderów.
+  4. Czekaj. Na końcu pojawi się komunikat z liczbą znalezionych plików, obrazków, wideo i błędów.
+- **Jak działa:**
+  - Pytanie na początku to `MsgBox` Tak / Nie / Anuluj z domyślnym przyciskiem Tak. Anuluj pokazuje Anulowano. Nic nie zmieniono. i wychodzi.
+  - Wybór folderu to `FileDialog(msoFileDialogFolderPicker)`. Jeśli nic nie wybierzesz, pokaże Anulowano. Nie wybrano katalogu. i wyjdzie.
+  - W trybie od nowa usuwa wszystkie slajdy, od końca do początku, przed skanowaniem.
+  - Skanuje tylko wybrany katalog, bez rekurencji. Zbiera pliki z rozszerzeniami obrazków: `JPG`, `JPEG`, `PNG`, `BMP`, `GIF`, `TIF`, `TIFF`, `WEBP`, `HEIC`, `HEIF`, `JPE`, `JFIF`, oraz wideo: `MP4`, `MOV`, `AVI`, `WMV`, `MKV`, `MPG`, `MPEG`, `M4V`, `WEBM`, `3GP`. Sprawdzanie rozszerzenia jest bez rozróżniania wielkości liter. Uwaga: komunikat o braku plików wymienia krótszą listę niż kod, kod sprawdza pełną listę powyżej.
+  - Sortuje pliki naturalnie, po samej nazwie pliku (funkcja `KluczNaturalny`): każda liczba w nazwie jest dopisywana zerami z lewej do 10 cyfr, więc kolejność to 1, 2, 3, ..., 10, 11, a nie 1, 10, 11, 2. Przykład: `kot_2.jpg` przed `kot_10.jpg`. Porównanie bez rozróżniania wielkości liter.
+  - Dla każdego pliku tworzy na końcu nowy slajd w układzie Pusty i ustawia mu czarne tło (`Fill.Solid`, RGB 0,0,0), żeby paski przy dopasowaniu wyglądały jak w filmie.
+  - Obrazek: wstawia jako osadzony (`AddPicture`, `SaveWithDocument = True`, rozmiar oryginalny), liczy skalę `min(szerokość slajdu / szerokość obrazka, wysokość slajdu / wysokość obrazka)`, ustawia nowy rozmiar i centruje. Tryb dopasuj (fit): cały obrazek widoczny, przy innych proporcjach zostają czarne paski. Ustawia `LockAspectRatio = True`.
+  - Wideo: proporcje czyta z metadanych pliku przez `Shell.Application` i `GetDetailsOf` (kolumny 30-35, szuka zapisu w stylu `1920 x 1080`). Jeśli się nie uda, przyjmuje 16:9. Wstawia jako obiekt multimedialny (`AddMediaObject2`), dopasowuje do slajdu z zachowaniem proporcji i centruje. Dodaje efekt odtwarzania po kliknięciu: `AddEffect(msoAnimEffectMediaPlay, Trigger:=msoAnimTriggerOnPageClick)`. Wideo nie gra samo, tylko po kliknięciu w pokazie.
+  - Nie dokleja żadnych etykiet, tytułów ani nazw plików na slajdach.
+  - Na końcu pokazuje komunikat: tryb, katalog, liczba znalezionych plików, liczba slajdów w prezentacji, liczba obrazków, wideo i błędów (pominiętych).
+- **Limity / czego nie da się:**
+  - Tryb Utwórz od nowa jest nieodwracalny w praktyce. Usuwa wszystkie slajdy bez dodatkowego pytania Czy na pewno. Domyślny przycisk to Tak, więc Enter usuwa wszystko. Zrób kopię przed kliknięciem.
+  - Nie skanuje podfolderów. Pliki w podfolderach są ignorowane, nawet jeśli mają dobre rozszerzenie.
+  - Nie obsługuje plików audio (np. `MP3`, `WAV`), dokumentów (`PDF`, `DOCX`, `XLSX`) ani plików bez rozszerzenia. Takie pliki są pomijane, bez komunikatu.
+  - Nie zapisuje tagów źródła. W przeciwieństwie do Wstaw plik (z pamięcią) nie zapisuje `OriginalFileName`, `OriginalFilePath` ani `SourceURL`. Odczytaj dane pliku i Odczytaj historię plików tych slajdów nie zobaczą.
+  - Nie wstawia nazwy pliku na slajd. Po utworzeniu nie widać, z którego pliku jest slajd, chyba że poznasz po treści.
+  - Błąd wstawiania nie usuwa pustego slajdu. Slajd jest tworzony przed wstawianiem, więc plik, którego PowerPoint nie obsłuży (np. `HEIC`, `MKV`, `WEBM` w danej wersji), zostawi pusty czarny slajd. Licznik błędów go policzy, ale slajd zostanie.
+  - Licznik Utworzono slajdów w komunikacie końcowym to `Slides.Count` całej prezentacji. W trybie Dołącz do istniejącej wlicza też stare slajdy, a nie tylko nowe.
+  - Proporcje wideo zależą od metadanych Windows. Jeśli Eksplorator nie zwróci wymiarów, makro przyjmie 16:9 i wideo o innych proporcjach może zostać źle dopasowane.
+  - Wideo gra tylko po kliknięciu. Nie ma autoplay ani odtwarzania automatycznego po przejściu slajdu.
+  - Sortowanie jest sortowaniem bąbelkowym. Przy bardzo dużym folderze (setki plików) może chwilę potrwać. Nie ma paska postępu ani przycisku Anuluj w trakcie tworzenia.
+  - Nie działa bez otwartej prezentacji. Nie sprawdza, czy prezentacja jest zapisana, i nie wymaga zapisanej ścieżki.
+  - Czarne tło to tło pojedynczego slajdu, nie wzorzec. Jeśli zmienisz wzorzec, te slajdy nadal będą miały czarne tło.
+
+---
+
 ## Czego nie da się zrobić: limity ogólne
 
 - **Nie ma wersji na macOS, na telefon ani na PowerPoint Online.** Cały dodatek to VBA + Windows API. W przeglądarce i na Macu nie zadziała.
 - **Nie ma cofania dla wszystkiego.** Cofnij (Ctrl+Z) działa dla części operacji na kształtach, ale nie przywróci wiarygodnie: usuniętych przejść, tła, zamiany kształtu na PNG, usuniętej siatki po zapisaniu ani masowej zamiany po zapisaniu i zamknięciu.
 - **Nie ma zapamiętywania między sesjami.** Zapamiętana szerokość, wysokość, rozmiar i ostatnie pary zamiany trzymane są w zmiennych modułu. Po restarcie PowerPointa znikają.
-- **Nie ma pracy w tle ani wsadowej na wielu plikach.** Każde makro działa na bieżącej prezentacji. Nie przetworzy folderu z prezentacjami.
+- **Nie ma pracy w tle ani wsadowej na wielu plikach.** Każde makro działa na bieżącej prezentacji. Nie przetworzy folderu z prezentacjami. Wyjątek to Utwórz Slajdy z Folderu, które przetwarza folder z obrazkami i wideo, ale tylko do jednej bieżącej prezentacji.
 - **Nie ma obsługi błędów z komunikatem dla wszystkiego.** Część makr używa `On Error Resume Next` i wychodzi cicho. Jeśli przycisk nic nie robi, to często oznacza ukryty błąd, brak formularza albo brak zaznaczenia.
-- **Nie ma ochrony przed nadpisaniem.** Eksport nadpisuje pliki o tych samych nazwach (`Slajd_01.pdf` itd.) bez pytania. Tło nadpisuje poprzednie tło. Siatka usuwa starą siatkę. Spis treści usuwa starą listę.
+- **Nie ma ochrony przed nadpisaniem.** Eksport nadpisuje pliki o tych samych nazwach (`Slajd_01.pdf` itd.) bez pytania. Tło nadpisuje poprzednie tło. Siatka usuwa starą siatkę. Spis treści usuwa stare slajdy spisu. Utwórz Slajdy z Folderu w trybie od nowa usuwa wszystkie slajdy.
 - **Nie ma logów.** Nie ma pliku dziennika z tym, co makro zrobiło. Jedyny ślad to komunikaty na ekranie i `_info.txt` przy wypakowaniu elementów.
 - **Nie da się odzyskać źródła pliku, który nie był wstawiony tym dodatkiem.** Jeśli plik był wstawiony standardowo, jego prawdziwa nazwa jest już stracona. Dodatek nie czyta historii Eksploratora ani przeglądarki wstecz.
 - **Nie da się wstawić pliku jako linku z pamięcią.** Wstawianie zawsze osadza plik (`SaveWithDocument = True`), nie linkuje. Jeśli chcesz link, musisz użyć standardowego Wstawiania, ale wtedy bez tagów.
@@ -652,6 +723,8 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
 - **Nie da się wyciągnąć tekstu z obrazka ani z pliku OLE.** Wypakowanie elementów nie robi OCR i nie otwiera osadzonych dokumentów.
 - **Nie da się ustawić tła ani logo we wzorcu tym dodatkiem.** Tło to tło slajdu, logo to kształt na slajdzie. Wzorzec trzeba edytować ręcznie w widoku Wzorca slajdów.
 - **Nie da się wymusić eksportu MP4 z wideo tym przyciskiem.** Przycisk Eksportuj Do Wideo MP4 blokuje wideo. Jeśli musisz wyeksportować prezentację z wideo, użyj wbudowanego eksportu PowerPointa ręcznie albo przycisku Eksportuj Slajdy Pojedynczo (z ryzykiem słabej jakości).
+- **Nie da się otworzyć panelu Formatuj tło i jednocześnie ustawić tła jednym kliknięciem.** Przycisk Formatuj Tło tylko otwiera panel. Ustawienie tła to osobna ręczna czynność w panelu.
+- **Nie da się utworzyć slajdów z folderu z zachowaniem źródła pliku.** Przycisk Utwórz Slajdy z Folderu nie zapisuje tagów źródła, nie skanuje podfolderów i w trybie od nowa usuwa wszystkie slajdy bez dodatkowego potwierdzenia.
 
 ---
 
