@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerPoint — Moje Makra | Dodatki VBA (26 przycisków)</title>
+<meta name="description" content="Dodatki VBA do PowerPointa: wstążka Moje Makra z 26 przyciskami. Wymiary, eksport, pliki z pamięcią źródła, tekst, obraz i kadr, siatka, tło, logo, spis treści.">
+<style>
+:root{--ppt:#C43E1C;--ppt2:#E85D2A;--ink:#1E1B18;--muted:#6B625C;--bg:#FAF8F5;--card:#fff;--line:#EDE6DF;--amber:#FFF3CD;--amber-line:#F2C94C;--blue:#2B579A;--green:#1E7A4A;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--blue)}code{font-family:Consolas,"Courier New",monospace;background:#FFF0E8;border:1px solid #FFE0D0;padding:1px 6px;border-radius:6px;font-size:.92em;word-break:break-word}pre{background:#1E1B18;color:#F5EFE9;padding:16px 18px;border-radius:12px;overflow:auto;position:relative}pre code{background:none;border:0;color:inherit;padding:0}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)} .topbar-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)} .logo-mark{width:36px;height:36px;border-radius:10px;background:var(--ppt);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px} .logo b{font-size:18px;line-height:1} .logo small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.search{flex:1;min-width:220px;display:flex;gap:8px} .search input{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;outline:none} .search input:focus{border-color:var(--ppt);box-shadow:0 0 0 3px #FCE8DF} .btn{border:0;cursor:pointer;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px} .btn-dark{background:var(--ink);color:#fff} .btn-orange{background:var(--ppt);color:#fff} .btn-ghost{background:#fff;border:1px solid var(--line)}
+.hero{max-width:1280px;margin:18px auto 0;padding:0 18px} .hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.06)} .hero-img{width:100%;height:auto;display:block;background:#2b2b2b;cursor:zoom-in} .hero-body{padding:22px 26px 24px} .hero-body h1{margin:0 0 8px;font-size:34px;line-height:1.1;letter-spacing:-.02em} .hero-body h1 span{color:var(--ppt)} .hero-body p{margin:0;color:#3d3834;max-width:900px} .badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0} .badge{background:#FFF0E8;border:1px solid #FFD9C4;color:#7A2A0F;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700} .badge.grey{background:#F2EFEA;border-color:var(--line);color:#444} .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px} .hero-actions a{ text-decoration:none}
+.layout{max-width:1280px;margin:18px auto;padding:0 18px 40px;display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+aside{position:sticky;top:66px} .side-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px} .side-card h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)} .chips{display:flex;flex-wrap:wrap;gap:7px} .chip{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:999px;font-size:13px;cursor:pointer} .chip.active,.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)} .toc{max-height:52vh;overflow:auto;padding-right:4px} .toc a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35} .toc a:hover{background:#FFF0E8} .toc a.lvl3{padding-left:22px;color:#555;font-size:13px} .toc a.active{background:#FFF0E8;border-left:3px solid var(--ppt)} .warn{background:#FFF8E1;border:1px solid var(--amber-line);border-radius:12px;padding:12px;font-size:14px} .warn b{color:#7A2A0F} .mono{font-family:Consolas,monospace;font-size:12.5px;background:#1E1B18;color:#fff;padding:10px;border-radius:10px;word-break:break-all}
+main{min-width:0} .section-title{font-size:26px;line-height:1.2;margin:34px 0 12px;padding-bottom:10px;border-bottom:3px solid var(--ppt);scroll-margin-top:90px} .section-title .anchor{color:#ccc;text-decoration:none;margin-left:8px;font-size:18px} .section-title .anchor:hover{color:var(--ppt)}
+.macro-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;scroll-margin-top:90px;box-shadow:0 2px 12px rgba(0,0,0,.03)} .macro-card h3{margin:0 0 10px;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap} .macro-card .num{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;background:var(--ppt);color:#fff;border-radius:50%;font-size:15px} .macro-card .cat-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;background:#F2EFEA;padding:4px 8px;border-radius:999px;color:#555;font-weight:700}
+.macro-card ul,.macro-card ol{padding-left:22px} .macro-card li{margin:5px 0} .macro-card li>ul{margin:4px 0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0} table{border-collapse:collapse;width:100%;font-size:14px} th{background:#1E1B18;color:#fff;text-align:left;padding:10px 12px} td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top} tr:nth-child(even) td{background:#FAF8F5}
+.fig{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px} .fig img.shot{width:100%;height:auto;display:block;border-radius:8px;cursor:zoom-in;background:#eee} .fig figcaption{font-size:13px;color:var(--muted);padding:8px 4px 2px}
+blockquote{background:#FFF8E1;border-left:4px solid var(--amber-line);margin:14px 0;padding:12px 16px;border-radius:0 12px 12px 0}
+.count{font-size:13px;color:var(--muted);margin:6px 0 0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;padding:18px} .lightbox.open{display:grid} .lightbox img{max-width:96vw;max-height:88vh;border-radius:12px;background:#fff} .lightbox button{position:absolute;top:16px;right:16px;background:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ink);color:#fff;border:0;padding:12px 14px;border-radius:999px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);font-weight:800}
+footer{max-width:1280px;margin:0 auto;padding:0 18px 36px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static}.hero-body h1{font-size:28px}.toc{max-height:none}}
+@media print{.topbar,aside,.backtop,.hero-actions,.lightbox{display:none!important}.layout{grid-template-columns:1fr}.macro-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="#top"><span class="logo-mark">P</span><span><b>Moje Makra</b><small>PowerPoint 2019 &nbsp;•&nbsp; Dodatki VBA</small></span></a>
+<label class="search"><input id="search" type="search" placeholder="Szukaj przycisku, np. tło, eksport, siatka, logo…  ( / )" autocomplete="off"></label>
+<button class="btn btn-ghost" onclick="window.print()">🖨️ Drukuj / PDF</button>
+<a class="btn btn-dark" href="#zanim-klikniesz-kopia-zapasowa" style="text-decoration:none">⚠️ Kopia zapasowa</a>
+</div></header>
+
+<section class="hero" id="top"><div class="hero-card">
+<img class="hero-img" src="https://github.com/user-attachments/assets/554d480c-cbec-4d7b-8c70-1a999fb3d5c8" alt="Wstążka PowerPoint 2019 — Moje Makra" width="1920" height="171" fetchpriority="high">
+<div class="hero-body">
+<h1>PowerPoint — DODATKI <span>(Moje Makra)</span></h1>
+<p>Dodatki VBA do PowerPointa: wstążka <b>Moje Makra</b> z <b>26 przyciskami</b> do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła i tworzenia slajdów z folderu.</p>
+<p style="margin-top:8px;color:#6B625C">Opis odpowiada wstążce ze zrzutu ekranu powyżej oraz wklejonemu kodowi VBA. Jeśli Twój przycisk zachowuje się inaczej, sprawdź, czy masz tę samą wersję <code>makra.ppam</code>.</p>
+<div class="badges"><span class="badge">▦ 26 przycisków</span><span class="badge">🪟 Tylko Windows</span><span class="badge">📊 PowerPoint 2019 — desktop</span><span class="badge grey">Działa na Windows • Testowane na PowerPoint 2019</span></div>
+<div class="hero-actions">
+<a class="btn btn-orange" href="#mapa-wstazki">🗺️ Zobacz mapę wstążki →</a>
+<a class="btn btn-ghost" href="#instalacja">⬇️ Instalacja</a>
+<a class="btn btn-ghost" href="#1-wymiary-szerokosc-wysokosc-rozmiar">1. Zacznij od wymiarów →</a>
+</div>
+<p class="count" id="resultCount"></p>
+</div></div></section>
+
+<div class="layout">
+<aside>
+<div class="side-card"><h3>Filtruj sekcje</h3><div class="chips" id="chips">
+<button class="chip active" data-filter="all">Wszystkie</button>
+<button class="chip" data-filter="1-wymiary-szerokosc-wysokosc-rozmiar">1 • Wymiary</button>
+<button class="chip" data-filter="2-eksport">2 • Eksport</button>
+<button class="chip" data-filter="3-pliki-z-pamiecia-zroda">3 • Pliki z pamięcią</button>
+<button class="chip" data-filter="4-tekst">4 • Tekst</button>
+<button class="chip" data-filter="5-obraz-i-kadr">5 • Obraz i kadr</button>
+<button class="chip" data-filter="6-siatka-i-widok">6 • Siatka i widok</button>
+<button class="chip" data-filter="7-formatuj-i-to-slajdu">7 • Formatuj i tło</button>
+<button class="chip" data-filter="8-logo-elementy-spis-tresci-wzorzec">8 • Logo / Spis</button>
+<button class="chip" data-filter="9-formatuj-to-i-slajdy-z-folderu">9 • Tło / Folder</button>
+</div></div>
+<div class="side-card"><h3>Spis treści</h3><nav class="toc" id="toc"></nav></div>
+<div class="side-card"><h3>⚠️ Zanim klikniesz</h3><div class="warn"><b>Zrób kopię pliku</b> (Ctrl+C, Ctrl+V w Eksploratorze) i pracuj na kopii. Cofnij (Ctrl+Z) nie zawsze przywróci wszystko.</div><p style="font-size:13px;color:#6B625C;margin:10px 0 0">Najbardziej niszczące: Obrazek Jako Tło, Wypełnij i Przesuń Kadr, Eksport MP4, Znajdź i Zamień, Utwórz Slajdy z Folderu (od nowa), Utwórz Spis Treści.</p></div>
+<div class="side-card"><h3>📁 Folder dodatków</h3><div class="mono">C:\Users\&lt;Ty&gt;\AppData\Roaming\Microsoft\AddIns</div><button class="btn btn-ghost" style="margin-top:10px;width:100%" onclick="navigator.clipboard.writeText('C:\\Users\\'+''+'\\AppData\\Roaming\\Microsoft\\AddIns');this.textContent='✓ Skopiowano ścieżkę'">📋 Kopiuj ścieżkę</button></div>
+</aside>
+
+<main id="content">
+<p>Dodatki VBA do PowerPointa: wstążka <strong>Moje Makra</strong> z 26 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła i tworzenia slajdów z folderu.</p>
+<p>Działa na Windows. Testowane na PowerPoint 2019.</p>
+<blockquote>
+<p>Opis w tym README odpowiada wstążce ze zrzutu ekranu oraz wklejonemu kodowi VBA. Jeśli Twój przycisk zachowuje się inaczej, sprawdź, czy masz tę samą wersję <code>makra.ppam</code>.</p>
+</blockquote>
+<hr/>
+<h2 class="section-title" id="wymagania">Wymagania<a class="anchor" href="#wymagania">#</a></h2>
+<ul>
+<li>Windows. Makra używają Windows API (<code>user32</code>, <code>kernel32</code>), <code>WScript.Shell</code>, PowerShell, <code>tar</code> i <code>ADODB.Stream</code>. Na macOS nie zadziałają.</li>
+<li>PowerPoint na komputer (wersja desktopowa). Nie działa w PowerPoint Online, w aplikacjach mobilnych ani w przeglądarce.</li>
+<li>Włączone makra. Bez tego wstążka się pokaże, ale przyciski nic nie zrobią albo pokażą ostrzeżenie o zablokowanych makrach.</li>
+<li>Dodatek wczytany jako <code>makra</code> (patrz: Instalacja).</li>
+<li>Do niektórych funkcji potrzebne są formularze VBA w dodatku: <code>frmLogo</code>, <code>frmMultiZamiana</code>, <code>frmPostep</code>, <code>frmHistoria</code>. Jeśli któregoś brakuje w Twoim pliku <code>.ppam</code>, dany przycisk się wycofa albo pokaże pusty komunikat.</li>
+</ul>
+<h2 class="section-title" id="pliki-w-repozytorium">Pliki w repozytorium<a class="anchor" href="#pliki-w-repozytorium">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Do czego</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>makra.ppam</code></td>
+<td>Dodatek do wczytania w PowerPoint. To jest wersja, której używasz na co dzień.</td>
+</tr>
+<tr>
+<td><code>makra.pptm</code></td>
+<td>Prezentacja z kodem źródłowym makr. Tu edytujesz VBA (Alt+F11).</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Ten opis.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="section-title" id="instalacja">Instalacja<a class="anchor" href="#instalacja">#</a></h2>
+<ol>
+<li>Wrzuć oba pliki do folderu dodatków:<br/>
+<code>C:\Users\&lt;TwojaNazwaUżytkownika&gt;\AppData\Roaming\Microsoft\AddIns</code></li>
+<li>Otwórz PowerPoint.</li>
+<li>Wybierz: Plik, Opcje, Dodatki.</li>
+<li>Na dole, przy Zarządzaj, wybierz <code>Dodatki programu PowerPoint</code> i kliknij Przejdź.</li>
+<li>W oknie Dodatki zaznacz checkbox przy <code>makra</code> i kliknij Zamknij.</li>
+<li>Zrestartuj PowerPoint.</li>
+<li>Powinna pojawić się zakładka <strong>Moje Makra</strong>.</li>
+</ol>
+<p>Jeśli zakładka się nie pojawia, sprawdź: czy plik jest w dobrym folderze, czy checkbox <code>makra</code> jest zaznaczony, czy makra nie są zablokowane przez zasady bezpieczeństwa i czy nie masz otwartego PowerPointa z innego folderu dodatków.</p>
+<h2 class="section-title" id="zanim-klikniesz-kopia-zapasowa">Zanim klikniesz: kopia zapasowa<a class="anchor" href="#zanim-klikniesz-kopia-zapasowa">#</a></h2>
+<p>Kilka przycisków niszczy dane w sposób nieodwracalny albo trudny do cofnięcia:</p>
+<ul>
+<li><strong>Obrazek Jako Tło</strong> usuwa oryginalny obrazek z bieżącego slajdu.</li>
+<li><strong>Wypełnij i Przesuń Kadr</strong> zamienia Freeform / kształt / grupę na płaski PNG.</li>
+<li><strong>Eksportuj Do Wideo MP4</strong> może usunąć przejścia ze wszystkich slajdów.</li>
+<li><strong>Znajdź i Zamień Tekst</strong> zmienia tekst w całej prezentacji, także we wzorcach.</li>
+<li><strong>Logo Wszędzie / Usuń Tło / Siatka</strong> usuwają kształty po nazwie.</li>
+<li><strong>Utwórz Slajdy z Folderu</strong> w trybie Utwórz od nowa usuwa wszystkie istniejące slajdy. Domyślny przycisk w oknie wyboru to Tak, więc sam Enter usuwa wszystko.</li>
+<li><strong>Utwórz Spis Treści</strong> usuwa całe stare slajdy spisu i buduje je od nowa. Wszystko, co dopisałeś ręcznie na slajdzie spisu, zniknie.</li>
+</ul>
+<p>Zasada: przed tymi operacjami zrób kopię pliku (Ctrl+C, Ctrl+V w Eksploratorze plików) i pracuj na kopii. Cofnij (Ctrl+Z) nie zawsze przywróci wszystko, a w przypadku tła i przejść cofnięcie jest zawodne.</p>
+<hr/>
+<h2 class="section-title" id="mapa-wstazki">Mapa wstążki<a class="anchor" href="#mapa-wstazki">#</a></h2>
+<p>Kolejność przycisków na wstążce <strong>Moje Makra</strong>, od lewej do prawej:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nr</th>
+<th>Przycisk</th>
+<th>Makro w kodzie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Zapisz Szerokość</td>
+<td><code>ZapiszSzerokosc</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Zastosuj Szerokość</td>
+<td><code>ZastosujSzerokosc</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Zapisz Wysokość</td>
+<td><code>ZapiszWysokosc</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Zastosuj Wysokość</td>
+<td><code>ZastosujWysokosc</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Zapamiętaj Rozmiar</td>
+<td><code>ZapamietajRozmiar</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Zastosuj Rozmiar</td>
+<td><code>DopasujRozmiar</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Eksportuj Slajdy Pojedynczo</td>
+<td><code>EksportujSlajdy_Wybor_Formaty</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Eksportuj Do Wideo MP4</td>
+<td><code>EksportujWideoMP4</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Wstaw plik (z pamięcią)</td>
+<td><code>WstawPlikZPamiecia</code> / <code>PrzechwycWklejanie</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Odczytaj dane pliku</td>
+<td><code>OdczytajTagiZaznaczenia</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Odczytaj historię plików</td>
+<td><code>PokazHistoriePlikow</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Znajdź i Zamień Tekst</td>
+<td><code>MultiZamiana_Okno</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Dopasuj Zdjęcie (paski)</td>
+<td><code>DopasujCaleZdjecie</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Wypełnij i Przesuń Kadr</td>
+<td><code>WypelnijSlajdIPrzesunKadrWszystko</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Siatka</td>
+<td><code>SiatkaNaWierzch</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Usuń Siatkę</td>
+<td><code>UsunSiatkeZeSlajdu</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Widok 100%</td>
+<td><code>DopasujDoOkna</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Formatuj</td>
+<td><code>FormatujObrazWideoKsztaltTekst</code> / <code>FormatKsztaltuIOkienkoZaznaczania</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Obrazek Jako Tło</td>
+<td><code>UstawObrazekJakoTloSlajdow</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Usuń Tło</td>
+<td><code>UsunTloZeSlajdow</code></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Logo Wszędzie</td>
+<td><code>Logo</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Lista Elementów</td>
+<td>Wspólny mechanizm <code>WypakujElementySlajdu</code></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Utwórz Spis Treści</td>
+<td><code>UtworzSpisTresci</code></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Wzorzec Slajdów</td>
+<td><code>PrzejdzDoWidokuWzorcaSlajdow</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Formatuj Tło</td>
+<td><code>FormatujTlo</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Utwórz Slajdy z Folderu</td>
+<td><code>UtworzSlajdyZFolderu</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Poniżej każdy przycisk jest opisany osobno, w tej samej kolejności: co robi, jak użyć, co się stanie i czego się nie da.</p>
+<hr/>
+<h2 class="section-title" id="1-wymiary-szerokosc-wysokosc-rozmiar">1. Wymiary: szerokość, wysokość, rozmiar<a class="anchor" href="#1-wymiary-szerokosc-wysokosc-rozmiar">#</a></h2>
+<p>Te 6 przycisków służy do wyrównywania wymiarów dwóch lub więcej elementów hurtem. Działają w parach Zapisz / Zastosuj. Zapamiętana wartość trzymana jest tylko w pamięci sesji PowerPointa, nie jest zapisywana w pliku.</p>
+<article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="1. zapisz szerokość 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="1-zapisz-szerokosc"><span class="num">1</span><span>Zapisz Szerokość</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Zapisuje wizualną szerokość zaznaczonego obiektu do zmiennej <code>zapamietanaSzerokosc</code>.</li>
+<li><strong>Jak użyć:</strong> Zaznacz dokładnie jeden obiekt. Kliknij przycisk. Pojawi się komunikat z zapamiętaną wartością w punktach (pt).</li>
+<li><strong>Jak liczy szerokość przy obrocie:</strong> Jeśli obiekt jest obrócony o 45-135 stopni albo 225-315 stopni, za szerokość wizualną uznawana jest jego wysokość <code>Height</code>, bo obrazek leży na boku. Przy innych kątach brana jest normalna <code>Width</code>.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa bez zaznaczenia ani przy zaznaczeniu tekstu. Musi być zaznaczony kształt.</li>
+<li>Nie działa na więcej niż jednym obiekcie. Przy dwóch i więcej pokaże błąd Za dużo elementów.</li>
+<li>Nie uwzględnia obrotu o np. 30 stopni. Taki obrazek traktowany jest jak nieodwrócony.</li>
+<li>Granica 45 stopni jest ostra: dokładnie 45 stopni liczy się jeszcze jako nieodwrócony.</li>
+<li>Zapisana wartość znika po restarcie PowerPointa, po resecie VBA albo po zamknięciu projektu. Nie jest zapisywana w prezentacji.</li>
+<li>Kolejne Zapisz nadpisuje poprzednią wartość. Nie ma listy kilku szerokości.</li>
+<li>Nie zapisuje pozycji, tylko sam wymiar.</li>
+</ul></article><article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="2. zastosuj szerokość 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="2-zastosuj-szerokosc"><span class="num">2</span><span>Zastosuj Szerokość</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Ustawia szerokość zaznaczonych obiektów na zapamiętaną szerokość, z zachowaniem proporcji.</li>
+<li><strong>Jak użyć:</strong> Najpierw kliknij Zapisz Szerokość na wzorcu. Potem zaznacz jeden obiekt (klik) albo wiele (Shift+klik). Kliknij Zastosuj Szerokość.</li>
+<li><strong>Jak działa:</strong> Ustawia <code>LockAspectRatio = True</code>, więc drugi wymiar skaluje się sam. Środek obiektu zostaje w miejscu: makro zapamiętuje środek, zmienia wymiar i przywraca obiekt na ten sam środek. Przy obiekcie obróconym na bok zmienia <code>Height</code> zamiast <code>Width</code>, bo to właśnie jest jego wizualna szerokość.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa, jeśli wcześniej nie zapisano szerokości. Pokaże Brak zapisanej szerokości.</li>
+<li>Nie przywraca poprzedniego ustawienia <code>LockAspectRatio</code>. Po zastosowaniu proporcje zostają zablokowane.</li>
+<li>Nie działa na kształtach w grupie tak jak Zapamiętaj Rozmiar. Bierze <code>ShapeRange</code>, nie <code>ChildShapeRange</code>.</li>
+<li>Nie wyrównuje pozycji, tylko wymiar. Obiekty nie ustawiają się w jednej linii.</li>
+<li>Nie sprawdza, czy obiekt po przeskalowaniu wyjdzie poza slajd.</li>
+<li>Nie działa na zaznaczeniu tekstu ani na zaznaczeniu slajdów w Sortowaniu slajdów.</li>
+</ul></article><article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="3. zapisz wysokość 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="3-zapisz-wysokosc"><span class="num">3</span><span>Zapisz Wysokość</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Zapisuje wizualną wysokość zaznaczonego obiektu do zmiennej <code>zapamietanaWysokosc</code>.</li>
+<li><strong>Jak użyć:</strong> Zaznacz dokładnie jeden obiekt. Kliknij przycisk. Komunikat pokaże wysokość w punktach.</li>
+<li><strong>Jak liczy wysokość przy obrocie:</strong> Przy obrocie 45-135 stopni albo 225-315 stopni wizualną wysokością jest <code>Width</code> obiektu. Przy pozostałych kątach jest to normalna <code>Height</code>.</li>
+<li><strong>Limity / czego nie da się:</strong> Te same co w Zapisz Szerokość: tylko jeden obiekt, tylko kształt, brak uwzględnienia obrotu ukośnego, wartość tylko na czas sesji, nadpisywanie poprzedniej wartości.</li>
+</ul></article><article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="4. zastosuj wysokość 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="4-zastosuj-wysokosc"><span class="num">4</span><span>Zastosuj Wysokość</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Ustawia wysokość zaznaczonych obiektów na zapamiętaną wysokość, z zachowaniem proporcji.</li>
+<li><strong>Jak użyć:</strong> Najpierw Zapisz Wysokość na wzorcu, potem zaznacz jeden albo wiele obiektów i kliknij Zastosuj Wysokość.</li>
+<li><strong>Jak działa:</strong> Blokuje proporcje, zapamiętuje środek, zmienia wymiar i przywraca środek. Przy obiekcie obróconym na bok zmienia <code>Width</code> zamiast <code>Height</code>.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa bez wcześniejszego Zapisz Wysokość.</li>
+<li>Zostawia <code>LockAspectRatio = True</code>.</li>
+<li>Nie wyrównuje pozycji, nie ustawia obiektów w rzędzie ani w kolumnie.</li>
+<li>Nie działa na zaznaczeniu tekstu ani na grupach tak jak para Rozmiar.</li>
+<li>Nie chroni przed wyjściem poza slajd.</li>
+</ul></article><article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="5. zapamiętaj rozmiar 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="5-zapamietaj-rozmiar"><span class="num">5</span><span>Zapamiętaj Rozmiar</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Zapisuje oba wymiary wzorca: szerokość i wysokość (<code>mSavedW</code>, <code>mSavedH</code>).</li>
+<li><strong>Jak użyć:</strong> Zaznacz dokładnie jeden obiekt wzorcowy. Kliknij przycisk. Komunikat pokaże wymiary w centymetrach.</li>
+<li><strong>Jak działa:</strong> Obsługuje też kształt wewnątrz grupy (<code>ChildShapeRange</code>). Bierze surowe <code>Width</code> i <code>Height</code> kształtu, bez przeliczania obrotu wizualnego.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie uwzględnia obrotu wizualnego. Przy obrazku obróconym o 90 stopni zapisze <code>Width</code> i <code>Height</code> tak, jak je trzyma PowerPoint, a nie tak, jak je widać.</li>
+<li>Zapisuje tylko jedną parę wymiarów. Kolejne Zapamiętaj nadpisuje poprzednią.</li>
+<li>Wartość znika po restarcie PowerPointa albo resecie VBA. Nie jest zapisywana w pliku.</li>
+<li>Nie zapisuje pozycji, rotacji, formatowania ani proporcji.</li>
+<li>Nie działa na zaznaczeniu tekstu ani na wielu obiektach.</li>
+</ul></article><article class="macro-card" data-cat="1. Wymiary: szerokość, wysokość, rozmiar" data-cat-id="1-wymiary-szerokosc-wysokosc-rozmiar" data-search="6. zastosuj rozmiar 1. wymiary: szerokość, wysokość, rozmiar"><h3 class="macro-title" id="6-zastosuj-rozmiar"><span class="num">6</span><span>Zastosuj Rozmiar</span><span class="cat-label">1. Wymiary: szerokość, wysokość, rozmiar</span></h3><ul>
+<li><strong>Co robi:</strong> Ustawia dokładnie zapamiętaną szerokość i wysokość na zaznaczonych obiektach.</li>
+<li><strong>Jak użyć:</strong> Najpierw Zapamiętaj Rozmiar na wzorcu. Potem zaznacz jeden albo wiele obiektów i kliknij Zastosuj Rozmiar. Potwierdź ostrzeżenie przyciskiem OK.</li>
+<li><strong>Jak działa:</strong> Najpierw pokazuje ostrzeżenie, że ustawi oba wymiary dokładnie. Jeśli docelowy obrazek ma inne proporcje niż wzorzec, zostanie rozciągnięty albo ściśnięty i może wyglądać nienaturalnie. Dla pól tekstowych wyłącza <code>AutoSize = Dopasuj kształt do tekstu</code>, żeby PowerPoint nie nadpisał wysokości. Na chwilę wyłącza blokadę proporcji, ustawia <code>Width</code> i <code>Height</code>, potem przywraca pierwotne ustawienie <code>LockAspectRatio</code> danego obiektu.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie zachowuje proporcji. To jest celowe: ustawia dokładnie oba wymiary. Jeśli chcesz zachować proporcje, użyj pary Szerokość albo Wysokość, nie Rozmiar.</li>
+<li>Nie zachowuje środka. Obiekt rośnie od lewego górnego rogu (<code>Left</code>, <code>Top</code> się nie zmieniają), więc wizualnie może się przesunąć.</li>
+<li>Nie uwzględnia obrotu wizualnego.</li>
+<li>Nie działa bez wcześniejszego Zapamiętaj Rozmiar.</li>
+<li>Ostrzeżenie pojawia się za każdym razem. Nie da się go wyłączyć bez edycji kodu.</li>
+<li>Nie wyrównuje pozycji. Do wyrównania pozycji użyj wbudowanych narzędzi PowerPointa.</li>
+</ul><hr/></article><h2 class="section-title" id="2-eksport">2. Eksport<a class="anchor" href="#2-eksport">#</a></h2>
+<article class="macro-card" data-cat="2. Eksport" data-cat-id="2-eksport" data-search="7. eksportuj slajdy pojedynczo 2. eksport"><h3 class="macro-title" id="7-eksportuj-slajdy-pojedynczo"><span class="num">7</span><span>Eksportuj Slajdy Pojedynczo</span><span class="cat-label">2. Eksport</span></h3><ul>
+<li><strong>Co robi:</strong> Eksportuje wybrane slajdy, każdy osobno, do PPTX, PDF, MP4 i/lub do folderu z wypakowanymi elementami. Domyślnie PowerPoint nie ma takiego eksportu.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Zapisz prezentację na dysku (Ctrl+S). Bez zapisanej ścieżki makro się zatrzyma.<br/>
+  2. Kliknij przycisk.<br/>
+  3. Wybierz slajdy: 1 - Wszystkie, 2 - Pojedynczy slajd, 3 - Zakres od-do, 4 - Wybrane w Sortowaniu slajdów. Przy opcji 4 zaznacz slajdy w Widok, Sortowanie slajdów (Ctrl+klik). Jeśli nic nie zaznaczysz, weźmie bieżący slajd.<br/>
+  4. Wybierz folder zapisu.<br/>
+  5. Wybierz formaty, możesz kilka naraz, np. <code>1,4</code>: 1 - PPTX, 2 - PDF, 3 - MP4, 4 - Wypakuj elementy slajdu do folderu.<br/>
+  6. Jeśli wybrałeś PDF, wybierz jakość: 1 - Wysoka / do druku, 2 - Ekran / standard (domyślnie).<br/>
+  7. Jeśli wybrałeś MP4, wybierz rozdzielczość: 1 - Full HD 1080p, 2 - HD 720p (domyślnie), 3 - 480p. Potem wpisz czas jednego slajdu w sekundach (domyślnie 5).<br/>
+  8. Czekaj na pasek postępu w procentach. Na końcu pojawi się komunikat z liczbą wyeksportowanych slajdów i folderem.</li>
+<li><strong>Jak działa technicznie:</strong></li>
+<li>Dla każdego wybranego slajdu robi <code>SaveCopyAs</code> do pliku tymczasowego <code>temp_&lt;nr&gt;.pptx</code> albo <code>.pptm</code> w folderze wyjściowym, otwiera go w tle bez okna, usuwa pozostałe slajdy i usuwa nieużywane wzorce i układy. Czyszczenie wzorców jest zawsze włączone, bez pytania.</li>
+<li>PDF: <code>ExportAsFixedFormat</code>, bez ramek slajdów.</li>
+<li>MP4: <code>CreateVideo</code> z wybraną rozdzielczością, klatkami i jakością. Czeka do 300 sekund na slajd na zakończenie tworzenia wideo.</li>
+<li>PPTX: <code>SaveAs</code> jako <code>Slajd_&lt;NN&gt;.pptx</code>.</li>
+<li>Elementy: folder <code>NN_&lt;NazwaPrezentacji&gt;\</code> z podglądem slajdu <code>00_Podglad_slajdu.png</code> (1920x1080), tłem slajdu (jeśli tło jest obrazkiem), plikami tekstowymi i tabelami, danymi wykresów, kształtami jako PNG oraz oryginalnymi mediami wypakowanymi z ZIP. Na końcu tworzy <code>_info.txt</code> z podsumowaniem.</li>
+<li>Media wypakowywane są z wnętrza PPTX (PPTX to ZIP): makro rozpakowuje archiwum do <code>temp_unzip\</code>, czyta <code>presentation.xml</code> i relacje slajdu, dopasowuje media do nazw kształtów i kopiuje je bez zmiany jakości. Najpierw próbuje <code>tar</code>, potem PowerShell <code>Expand-Archive</code>, potem <code>Shell.Application</code>.</li>
+<li><strong>Nazwy plików:</strong> <code>Slajd_01.pdf</code>, <code>Slajd_01.mp4</code>, <code>Slajd_01.pptx</code>, folder elementów <code>01_NazwaPrezentacji\</code>.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie wyeksportuje niczego, jeśli prezentacja nie jest zapisana na dysku.</li>
+<li>Wyeksportowane pojedyncze pliki PPTX zawsze są <code>.pptx</code>, nawet jeśli źródło to <code>.pptm</code>. Makra VBA w wyeksportowanym pliku znikają. Eksport PPTX nie przenosi makr.</li>
+<li>Nie zachowuje całej prezentacji w wyeksportowanym pliku. Zostaje tylko jeden slajd i tylko używany wzorzec i układ. Reszta wzorców jest usuwana.</li>
+<li>Nie przenosi notatek prelegenta jako osobnego pliku. Notatki nie są eksportowane do TXT.</li>
+<li>MP4 z tego przycisku nie blokuje wideo ani przejść. To robi tylko przycisk Eksportuj Do Wideo MP4. Tutaj MP4 z wideo albo z przejściami może wyjść w słabej jakości, z szarpaniem i artefaktami.</li>
+<li>MP4 z jednego slajdu to jeden slajd przez ustawiony czas. Nie zachowuje klikanych przejść ani interakcji. Animacje wewnątrz slajdu zależą od osi czasu PowerPointa.</li>
+<li>Wypakowanie elementów nie wyciąga plików podlinkowanych, tylko osadzonych. Jeśli obrazek jest tylko linkiem do pliku na dysku, w ZIP go nie ma i nie zostanie skopiowany.</li>
+<li>Wypakowanie elementów nie wyciąga tekstu z osadzonych plików OLE (np. Word, Excel) ani z obrazków (brak OCR). Tekst z obrazka nie trafi do TXT.</li>
+<li>Wypakowanie elementów nie wyciąga tekstu alternatywnego, komentarzy ani nazw slajdów. Wyciąga tekst z kształtów, tabel i tytułu wykresu oraz wartości serii wykresu.</li>
+<li>Tabele trafiają do TXT z separatorem tabulacji. Formatowanie tabeli, kolory i scalone komórki się nie zachowują.</li>
+<li>Kształty Freeform i AutoShape trafiają do PNG. Po wypakowaniu nie da się ich edytować jako wektorów.</li>
+<li>Wybór formatów jest sprawdzany przez <code>InStr</code>, więc wpisanie np. <code>12</code> włączy format 1 i 2, a nie tylko 12. Pisz dokładnie <code>1</code>, <code>2</code>, <code>1,4</code> itd.</li>
+<li>Nie działa na macOS. Wymaga Windows, <code>tar</code> albo PowerShell, <code>ADODB.Stream</code> do zapisu UTF-8 i <code>Scripting.FileSystemObject</code>.</li>
+<li>Nie działa dobrze w folderze tylko do odczytu, przy bardzo długich ścieżkach ani przy zablokowanym pliku tymczasowym przez inny program.</li>
+<li>Pasek postępu wymaga formularza <code>frmPostep</code>. Jeśli go nie ma w dodatku, eksport dalej działa, ale bez paska.</li>
+<li>Pliki tymczasowe <code>temp_&lt;nr&gt;.pptx</code> i <code>temp_unzip\</code> są usuwane po eksporcie. Jeśli makro przerwie się w połowie (np. zamkniesz PowerPoint), mogą zostać w folderze wyjściowym.</li>
+</ul><p>Wybór co chcemy z prezentacji zapisać i jak (domyślnie PowerPoint nie ma takich opcji).</p><p><figure class="fig"><img alt="image" class="shot" decoding="async" height="193" loading="lazy" src="https://github.com/user-attachments/assets/681a957b-3d94-4abf-9140-98dd7d4c84fb" width="355"/><figcaption>Wybór slajdów — PowerPoint domyślnie nie ma takiego eksportu pojedynczych slajdów.</figcaption></figure></p><p>po wyborze wybieramy folder zapisu i format zapisu (można wybrać kilka na raz) i jakość</p><p><figure class="fig"><img alt="image" class="shot" decoding="async" height="168" loading="lazy" src="https://github.com/user-attachments/assets/82a8677f-fc1b-4351-8006-3aaf0a89e6ab" width="358"/><figcaption>Wybór folderu zapisu, formatu (można kilka naraz) i jakości.</figcaption></figure></p><p>W wypadku wybrania opcji 4 Wypakuj elementy slajdu do folderu -</p><p>zostanie stworzony katalog/katalogi o numerze wybranego slajdu/ów+nazwa prezentacji i do niego zostaną wypakowane WSZYSTKIE elementy ze slajdu (nawet te których nie widać, bo na slajdzie są zakryte innymi elementami)</p><p>przykład wypakowanego slajdu nr 1:</p><p><figure class="fig"><img alt="image" class="shot" decoding="async" height="760" loading="lazy" src="https://github.com/user-attachments/assets/f9db0e87-dbed-48ec-a1ea-736515733a0c" width="967"/><figcaption>Przykład wypakowanego slajdu nr 1 — wszystkie elementy ze slajdu, nawet zakryte.</figcaption></figure></p><p>Wypakowuje wideo, audio, animacje gif, obrazki, tekst, kształty jako png.</p></article><article class="macro-card" data-cat="2. Eksport" data-cat-id="2-eksport" data-search="8. eksportuj do wideo mp4 2. eksport"><h3 class="macro-title" id="8-eksportuj-do-wideo-mp4"><span class="num">8</span><span>Eksportuj Do Wideo MP4</span><span class="cat-label">2. Eksport</span></h3><ul>
+<li><strong>Co robi:</strong> Sprawdza całą prezentację i, jeśli jest bezpiecznie, otwiera wbudowane okno eksportu PowerPointa do MP4.</li>
+<li><strong>Jak użyć:</strong> Kliknij przycisk. Jeśli nic nie blokuje, pojawi się okno Eksportuj do wideo. Tam sam wybierasz jakość, czas slajdu i miejsce zapisu.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Skanuje wszystkie slajdy. Sprawdza, czy któryś slajd ma przejście (<code>EntryEffect</code> inne niż brak) oraz czy któryś kształt jest filmem (<code>msoMedia</code> + <code>ppMediaTypeMovie</code>). Grupy sprawdza rekurencyjnie.</li>
+<li>Jeśli jest wideo: blokuje całkowicie. Pokazuje krytyczny komunikat o słabej jakości, szarpaniu i artefaktach. Eksport się nie odbędzie.</li>
+<li>Jeśli są tylko przejścia: pokazuje ostrzeżenie i pyta, czy usunąć przejścia ze wszystkich slajdów przed eksportem. Tak usuwa przejścia ze wszystkich slajdów. Nie oznacza rezygnacji. Jeśli wybierzesz Nie, makro się zatrzyma.</li>
+<li>Jeśli nie ma ani wideo, ani przejść: od razu otwiera okno eksportu klawiszami Alt+P, 2, V, W (<code>SendKeys "%p2vw"</code>).</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie eksportuje samodzielnie. Tylko otwiera okno PowerPointa. Jakość, czas i plik ustawiasz ręcznie w tym oknie.</li>
+<li>Nie usuwa wideo ani go nie konwertuje. Przy wideo eksport jest zablokowany, nie da się go wymusić tym przyciskiem.</li>
+<li>Nie wykrywa wideo online (np. YouTube, <code>msoWebVideo</code>). Sprawdza tylko lokalne filmy <code>msoMedia</code>. Wideo z YouTube może przejść przez kontrolę i potem zepsuć eksport.</li>
+<li>Nie wykrywa samego dźwięku. Plik audio (<code>ppMediaTypeSound</code>) nie blokuje eksportu, choć też może powodować problemy.</li>
+<li>Nie sprawdza wideo we wzorcu slajdów, w układach ani w notatkach. Sprawdza tylko kształty na slajdach.</li>
+<li>Usunięcie przejść jest nieodwracalne w praktyce. Dotyczy wszystkich slajdów, nie tylko bieżącego. Zrób kopię przed kliknięciem Tak.</li>
+<li>Otwieranie okna klawiszami <code>SendKeys</code> jest kruche. Zależy od polskiej wersji językowej, układu wstążki, fokusu okna i wersji PowerPointa. Jeśli coś jest w trakcie edycji tekstu albo fokus jest gdzie indziej, skrót może nie zadziałać.</li>
+<li>Nie ustawia czasu slajdu, rozdzielczości ani nazwy pliku. Nie sprawdza animacji, GIF-ów ani obrazków osobno. Komunikat w kodzie wspomina animacje i GIF-y, ale makro ich nie weryfikuje.</li>
+<li>Nie działa, jeśli żaden slajd nie jest otwarty albo jeśli aktywne okno jest puste.</li>
+</ul><hr/></article><h2 class="section-title" id="3-pliki-z-pamiecia-zroda">3. Pliki z pamięcią źródła<a class="anchor" href="#3-pliki-z-pamiecia-zroda">#</a></h2>
+<p>To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy prawdziwą nazwę pliku po wstawieniu. Te przyciski ją zachowują.</p>
+<article class="macro-card" data-cat="3. Pliki z pamięcią źródła" data-cat-id="3-pliki-z-pamiecia-zroda" data-search="9. wstaw plik (z pamięcią) 3. pliki z pamięcią źródła"><h3 class="macro-title" id="9-wstaw-plik-z-pamiecia"><span class="num">9</span><span>Wstaw plik (z pamięcią)</span><span class="cat-label">3. Pliki z pamięcią źródła</span></h3><ul>
+<li><strong>Co robi:</strong> Wstawia dowolny plik z dysku albo ze schowka i zapamiętuje dla niego: prawdziwą nazwę, rozmiar, ścieżkę, źródło i adres strony, jeśli plik pochodzi z przeglądarki.</li>
+<li><strong>Jak użyć, wstawianie z dysku:</strong> Kliknij przycisk. Wybierz plik w oknie wyboru. Plik wstawi się w lewym górnym rogu (50, 50 pt). Pojawi się komunikat z nazwą i rozmiarem.</li>
+<li><strong>Jak użyć, wklejanie ze schowka:</strong> Ten sam przycisk przechwytuje też wklejanie (Ctrl+V / Wklej na wstążce). Skopiuj plik w Eksploratorze plików i wklej do PowerPointa albo skopiuj obrazek w przeglądarce i wklej. Makro samo rozpozna, co jest w schowku.</li>
+<li><strong>Jak działa, wstawianie z dysku:</strong></li>
+<li>Pliki graficzne (<code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>gif</code>, <code>bmp</code>, <code>tif</code>, <code>tiff</code>, <code>svg</code>, <code>webp</code>, <code>emf</code>, <code>wmf</code>, <code>ico</code>, <code>heic</code>, <code>avif</code>) wstawiane są jako obrazek (<code>AddPicture</code>, osadzony, nie link).</li>
+<li>Pliki multimedialne (<code>mp4</code>, <code>avi</code>, <code>wmv</code>, <code>mov</code>, <code>mkv</code>, <code>mpg</code>, <code>mpeg</code>, <code>webm</code>, <code>mp3</code>, <code>wav</code>, <code>m4a</code>, <code>wma</code>, <code>aac</code>, <code>flac</code>, <code>ogg</code>) wstawiane są jako obiekt multimedialny (<code>AddMediaObject2</code>, osadzony).</li>
+<li>Pozostałe pliki (np. <code>docx</code>, <code>xlsx</code>, <code>pdf</code>, <code>zip</code>) wstawiane są jako obiekt OLE wyświetlany jako ikona (<code>AddOLEObject</code>, <code>DisplayAsIcon</code>).</li>
+<li>Po wstawieniu makro zapisuje w tagach kształtu (<code>Shape.Tags</code>): <code>OriginalFileName</code>, <code>OriginalFilePath</code>, <code>OriginalFileSize</code>, <code>Wstawiono</code> (data i czas), <code>SourceURL</code> (jeśli plik miał znacznik strefy) i <code>Zrodlo</code>.</li>
+<li>Jeśli plik był pobrany z przeglądarki i zachował się alternatywny strumień danych <code>Zone.Identifier</code> (NTFS), makro czyta z niego <code>HostUrl</code> / <code>ReferrerUrl</code> i zapisuje jako <code>SourceURL</code>.</li>
+<li><strong>Jak działa, wklejanie:</strong></li>
+<li>Jeśli w schowku są pliki (format <code>CF_HDROP</code>, czyli kopiowanie w Eksploratorze), wstawia każdy plik po kolei, z przesunięciem 15 pt, i taguje każdy z nich.</li>
+<li>Jeśli w schowku jest HTML z przeglądarki, makro wkleja normalnie (<code>View.Paste</code>), a potem taguje wklejony kształt na podstawie formatów schowka: <code>HTML Format</code>, <code>text/html</code>, <code>Chromium internal source URL</code>, <code>UniformResourceLocator</code>, <code>text/_moz_htmlinfo</code>, <code>text/_moz_htmlcontext</code>. Wyciąga z nich adres strony i adres obrazka (<code>&lt;img src&gt;</code>).</li>
+<li>Jeśli w schowku jest tylko sam obrazek (np. Chrome, Kopiuj obraz), przeglądarka nie zapisuje adresu strony. Wtedy makro pyta w oknie o ręczne wklejenie adresu. Jeśli zostawisz puste, zapisze <code>obraz_ze_schowka.png</code> i źródło <code>Schowek - brak URL (Chrome Kopiuj obraz)</code>.</li>
+<li>Jeśli edytujesz tekst, wklejanie działa normalnie jako wklejanie tekstu, bez tagowania.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa, jeśli wstawisz plik standardowym Wstaw, Obrazy albo zwykłym Ctrl+V bez przechwytywania. Wtedy tagi się nie zapiszą. Musisz użyć tego przycisku albo przechwyconego wklejania.</li>
+<li>Nie działa na przeciągnij i upuść (drag and drop) z Eksploratora. Przeciągnięty plik nie przejdzie przez tagowanie.</li>
+<li>Nie działa na macOS. Używa Windows API schowka.</li>
+<li>Nie zapisze źródła, jeśli plik nie ma <code>Zone.Identifier</code> (np. plik utworzony lokalnie, skopiowany przez USB, spakowany i rozpakowany w sposób, który gubi strumień ADS).</li>
+<li>Nie zapisze źródła, jeśli wkleisz obrazek z programu, który nie zapisuje HTML w schowku. Wtedy zostaje tylko ręczne wpisanie adresu.</li>
+<li>Nie gwarantuje, że zapisana ścieżka nadal istnieje. Jeśli przeniesiesz albo usuniesz plik źródłowy, tag nadal pokaże starą ścieżkę.</li>
+<li>Rozmiar powyżej 2 GB pokaże się jako <code>nieznany (&gt;2 GB)</code>, bo <code>FileLen</code> w VBA ma limit.</li>
+<li>Tagi znikają, jeśli kształt zostanie zamieniony na PNG (np. przyciskiem Wypełnij i Przesuń Kadr), zrasteryzowany, rozgrupowany w sposób, który tworzy nowe kształty, albo skopiowany jako sam obrazek bez tagów. Tagi podróżują z kształtem przy zwykłym kopiuj-wklej w PowerPoint, ale nie przy eksporcie do PNG / PDF.</li>
+<li>Przy wklejaniu kilku kształtów naraz tagowany jest tylko pierwszy kształt w zaznaczeniu.</li>
+<li>Nie obsługuje wklejania tekstu sformatowanego jako tagowanego obrazu. Tekst wkleja się normalnie.</li>
+<li>Przechwytywanie wklejania wymaga poprawnego powiązania w RibbonX (<code>&lt;command idMso="Paste" onAction="PrzechwycWklejanie" /&gt;</code>). Jeśli dodatek jest wczytany inaczej, Ctrl+V może działać standardowo, bez tagowania.</li>
+</ul></article><article class="macro-card" data-cat="3. Pliki z pamięcią źródła" data-cat-id="3-pliki-z-pamiecia-zroda" data-search="10. odczytaj dane pliku 3. pliki z pamięcią źródła"><h3 class="macro-title" id="10-odczytaj-dane-pliku"><span class="num">10</span><span>Odczytaj dane pliku</span><span class="cat-label">3. Pliki z pamięcią źródła</span></h3><ul>
+<li><strong>Co robi:</strong> Pokazuje zapamiętane dane zaznaczonego obiektu i kopiuje link do niego do schowka.</li>
+<li><strong>Jak użyć:</strong> Zaznacz obiekt wstawiony przyciskiem Wstaw plik (z pamięcią). Kliknij Odczytaj dane pliku. Pojawi się okno z nazwą, rozmiarem, ścieżką, źródłem i stroną. Po zamknięciu pierwszego okna pojawi się drugie: Skopiowano do schowka. Wtedy wklej Ctrl+V w przeglądarce albo w notatniku.</li>
+<li><strong>Jak działa:</strong> Czyta tagi <code>OriginalFileName</code>, <code>OriginalFilePath</code>, <code>OriginalFileSize</code>, <code>Zrodlo</code>, <code>SourceURL</code>. Do schowka kopiuje <code>OriginalFilePath</code>, a jeśli go nie ma, to <code>SourceURL</code>. Kopiowanie odbywa się przez Windows API (<code>CF_UNICODETEXT</code> + <code>CF_TEXT</code>), z ponawianiem otwierania schowka do 20 razy, bo PowerPoint może chwilowo trzymać schowek.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie pokaże nic dla obiektu wstawionego standardowo. Pokaże: Ten obiekt nie posiada zapamiętanych danych (został wklejony standardowo).</li>
+<li>Nie pokaże danych tła slajdu. Tło ustawione przyciskiem Obrazek Jako Tło nie ma zapisanych tagów na slajdzie, więc odczyt dla bieżącego slajdu prawie zawsze będzie pusty.</li>
+<li>Pokazuje tylko pierwszy zaznaczony kształt. Przy wielu zaznaczonych obiektach reszta jest ignorowana. Przy grupie bierze pierwszy kształt-dziecko.</li>
+<li>Nie sprawdza, czy ścieżka albo link nadal działają. Może skopiować nieistniejący adres.</li>
+<li>Nadpisuje schowek. To jest celowe, ale stracisz to, co miałeś wcześniej w schowku.</li>
+<li>Nie pokazuje danych dla obiektów we wzorcu ani w notatkach. Działa tylko na bieżącym slajdzie.</li>
+<li>Nie eksportuje danych do pliku. Do tego służy Historia plików.</li>
+</ul><p><figure class="fig"><img alt="image" class="shot" decoding="async" height="180" loading="lazy" src="https://github.com/user-attachments/assets/72034c83-ab70-4212-aa4d-52ceabd9644a" width="337"/><figcaption>Okno „Odczytaj dane pliku” — nazwa, rozmiar, ścieżka i źródło.</figcaption></figure></p><p><figure class="fig"><img alt="kotki net" class="shot" decoding="async" height="531" loading="lazy" src="https://github.com/user-attachments/assets/2c59a30a-69fc-4b84-a76f-a2ec315b15c4" width="689"/><figcaption>Przykład odczytu — plik „kotki.net” wstawiony z pamięcią źródła.</figcaption></figure></p></article><article class="macro-card" data-cat="3. Pliki z pamięcią źródła" data-cat-id="3-pliki-z-pamiecia-zroda" data-search="11. odczytaj historię plików 3. pliki z pamięcią źródła"><h3 class="macro-title" id="11-odczytaj-historie-plikow"><span class="num">11</span><span>Odczytaj historię plików</span><span class="cat-label">3. Pliki z pamięcią źródła</span></h3><ul>
+<li><strong>Co robi:</strong> Wypisuje wszystkie wstawione pliki z pamięcią źródła w całej prezentacji, w jednym miejscu.</li>
+<li><strong>Jak użyć:</strong> Kliknij przycisk. Pojawi się okno historii (formularz <code>frmHistoria</code>) albo, jeśli formularza nie ma, zwykły komunikat z listą.</li>
+<li><strong>Jak działa:</strong> Przeszukuje wszystkie slajdy i wszystkie kształty, w tym grupy (rekurencyjnie). Zbiera kształty, które mają <code>OriginalFileName</code> albo <code>SourceURL</code>. Każdy wpis to: numer na liście, data wstawienia, nazwa, rozmiar, ścieżka, źródło i strona.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie pokaże plików wstawionych standardowo. Tylko te z tagami.</li>
+<li>Nie pokaże, na którym slajdzie jest dany plik. Lista jest w kolejności przechodzenia slajdów, ale bez numeru slajdu przy wpisie.</li>
+<li>Nie pokaże tła slajdów, plików we wzorcu ani w notatkach. Tło nie ma tagów.</li>
+<li>Nie pokaże plików usuniętych ze slajdów. Historia to nie jest archiwum, tylko odczyt aktualnych tagów.</li>
+<li>Ten sam plik wstawiony dwa razy pojawi się dwa razy. Nie ma deduplikacji ani wyszukiwarki.</li>
+<li>Nie da się z tego okna przejść do slajdu z danym plikiem ani go otworzyć. To tylko lista.</li>
+<li>Przy bardzo długiej liście i braku formularza <code>frmHistoria</code> komunikat <code>MsgBox</code> może uciąć treść.</li>
+<li>Nie sortuje, nie filtruje i nie eksportuje listy do pliku. Jeśli chcesz listę w pliku, skopiuj treść ręcznie.</li>
+</ul><hr/></article><h2 class="section-title" id="4-tekst">4. Tekst<a class="anchor" href="#4-tekst">#</a></h2>
+<article class="macro-card" data-cat="4. Tekst" data-cat-id="4-tekst" data-search="12. znajdź i zamień tekst 4. tekst"><h3 class="macro-title" id="12-znajdz-i-zamien-tekst"><span class="num">12</span><span>Znajdź i Zamień Tekst</span><span class="cat-label">4. Tekst</span></h3><ul>
+<li><strong>Co robi:</strong> Masowa zamiana wielu par tekstów naraz, w całej prezentacji albo na wybranych slajdach. Zastępuje ręczne Ctrl+H, które w PowerPoint obsługuje tylko jedną parę na raz.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Kliknij przycisk. Pojawi się formularz <code>frmMultiZamiana</code>.<br/>
+  2. Wpisz pary, po jednej w wierszu. Separator to <code>&gt;</code>, Tab, <code>|</code> albo <code>;</code>. Przykład: <code>stary tekst &gt; nowy tekst</code>.<br/>
+  3. Zaznacz, czy ma rozróżniać wielkość liter i czy ma szukać całych wyrazów.<br/>
+  4. W polu slajdów zostaw puste (cała prezentacja) albo wpisz np. <code>1,3,5</code> albo <code>1-3</code>.<br/>
+  5. Kliknij Zamień. Na końcu pojawi się komunikat z liczbą par i liczbą wykonanych zamian.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Parsuje wiersze. Wiersz bez separatora przerywa całą operację komunikatem o błędzie formatu. Pary, w których stary i nowy tekst są takie same albo stary jest pusty, są pomijane.</li>
+<li>Zakres slajdów rozumie przecinki, średniki jako przecinki i myślniki, pauzy jako myślniki. Odwrócony zakres <code>5-2</code> zamienia na <code>2-5</code>.</li>
+<li>Całość jest otwierana jako jeden wpis cofania (<code>StartNewUndoEntry</code>), więc Ctrl+Z cofa całą masową zamianę naraz.</li>
+<li>Zakres Cała prezentacja przeszukuje: wszystkie slajdy, notatki do slajdów, wzorce slajdów, układy niestandardowe, wzorzec notatek i wzorzec materiałów. Zakres Wybrane slajdy przeszukuje tylko te slajdy i ich notatki, bez wzorców.</li>
+<li>Przeszukuje: zwykłe kształty z tekstem, grupy (rekurencyjnie), tabele (każdą komórkę), SmartArt (wszystkie węzły) i tytuł wykresu.</li>
+<li>Buduje warianty szukania: cudzysłowy typograficzne (<code>"</code>, <code>“...”</code>, <code>„...”</code>, <code>„...“</code>, <code>”...”</code>), apostrofy (<code>'</code>, <code>’</code>, <code>‘...’</code>) oraz twardą spację <code>Chr(160)</code> zamiast zwykłej spacji. Dzięki temu <code>ala ma kota</code> znajdzie też <code>ala[NBSP]ma[NBSP]kota</code>.</li>
+<li>Jeśli szukana fraza zawiera spację albo cudzysłów / apostrof, opcja Całe wyrazy jest automatycznie wyłączana dla tej frazy.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie ma podglądu ani zamiany po jednej. Wszystko zamienia się hurtem. Nie ma przycisku Znajdź następny.</li>
+<li>Nie ma wyrażeń regularnych. Szuka tylko dosłownych ciągów.</li>
+<li>Nie szuka w: tekście alternatywnym, komentarzach, nazwach slajdów, hiperłączach, osadzonych plikach OLE / Excel, danych wykresu, etykietach osi, nazwach serii wykresu ani w tagach kształtów.</li>
+<li>W SmartArt i w tytule wykresu opcja Całe wyrazy jest ignorowana. Zamiana odbywa się przez <code>TextRange2</code> i <code>InStr</code>, bez <code>WholeWords</code>.</li>
+<li>W wykresie zamienia tylko tytuł. Nie zamienia danych, osi ani legendy.</li>
+<li>Separatora nie da się użyć w szukanym tekście. Jeśli Twój tekst zawiera <code>&gt;</code>, <code>|</code> albo <code>;</code>, wiersz podzieli się w pierwszym separatorze i zamiana będzie błędna.</li>
+<li>Pary działają kaskadowo, w kolejności listy. Jeśli nowy tekst z pary 1 pasuje do starego tekstu z pary 2, para 2 zamieni go ponownie. Kolejność par ma znaczenie.</li>
+<li>Jeśli nowy tekst zawiera stary tekst, makro używa pozycji <code>After</code>, żeby nie wpaść w nieskończoną pętlę, ale może pominąć nakładające się wystąpienia.</li>
+<li>Licznik zamian liczy warianty osobno. Jeśli tekst występuje w wersji prostej i typograficznej, licznik może policzyć oba.</li>
+<li>Formatowanie zamienionego fragmentu może się zmienić. <code>TextRange.Replace</code> przejmuje formatowanie otoczenia, a nie zachowuje dokładnie formatowania każdej litery.</li>
+<li>Tekst podzielony formatowaniem w środku wyrazu (np. połowa słowa pogrubiona) może nie zostać znaleziony przez proste <code>Replace</code>, zależnie od podziału na fragmenty.</li>
+<li>Bez formularza <code>frmMultiZamiana</code> przycisk nie zadziała. Formularz musi być w dodatku.</li>
+<li>Przy zakresie slajdów nie przeszukuje wzorców. Jeśli tekst jest we wzorcu, a wybierzesz tylko slajdy 1-3, wzorzec się nie zmieni.</li>
+</ul><hr/></article><h2 class="section-title" id="5-obraz-i-kadr">5. Obraz i kadr<a class="anchor" href="#5-obraz-i-kadr">#</a></h2>
+<article class="macro-card" data-cat="5. Obraz i kadr" data-cat-id="5-obraz-i-kadr" data-search="13. dopasuj zdjęcie (paski) 5. obraz i kadr"><h3 class="macro-title" id="13-dopasuj-zdjecie-paski"><span class="num">13</span><span>Dopasuj Zdjęcie (paski)</span><span class="cat-label">5. Obraz i kadr</span></h3><ul>
+<li><strong>Co robi:</strong> Dopasowuje zaznaczony obrazek do slajdu tak, żeby cały był widoczny. Jeśli proporcje się nie zgadzają, po bokach albo na górze i dole zostają puste paski (tło slajdu).</li>
+<li><strong>Jak użyć:</strong> Zaznacz jeden obiekt. Kliknij przycisk. Obrazek ustawi się na środku slajdu, z szerokością albo wysokością równą slajdowi.</li>
+<li><strong>Jak działa:</strong> Porównuje proporcje obrazka i slajdu. Jeśli obrazek jest szerszy niż slajd, ustawia <code>Width = szerokość slajdu</code>. Jeśli jest węższy, ustawia <code>Height = wysokość slajdu</code>. Potem centruje: <code>Left = (szerokość slajdu - szerokość obrazka) / 2</code>, <code>Top = (wysokość slajdu - wysokość obrazka) / 2</code>. Ustawia <code>LockAspectRatio = True</code>.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie przycina i nie wypełnia slajdu. To robi przycisk Wypełnij i Przesuń Kadr. Tutaj zawsze zostają paski, jeśli proporcje się różnią.</li>
+<li>Nie resetuje wcześniejszego przycięcia. Jeśli obrazek był już przycięty, dopasuje przyciętą ramkę, nie oryginał.</li>
+<li>Nie działa na wielu obiektach. Bierze tylko pierwszy zaznaczony kształt.</li>
+<li>Nie uwzględnia obrotu. Przy obrazku obróconym o 90 stopni wymiary będą liczone jak dla nieodwróconego.</li>
+<li>Nie sprawdza typu obiektu. Zadziała też na kształcie czy wideo, bo sprawdza tylko, czy coś jest zaznaczone.</li>
+<li>Zostawia <code>LockAspectRatio = True</code>. Jeśli wcześniej było wyłączone, zostanie włączone.</li>
+<li>W kodzie jest też tryb 2 (wypełnij i przytnij do slajdu), ale nie jest podłączony pod żaden przycisk. <code>DopasujCaleZdjecie</code> zawsze woła tryb 1. Tryb 2 jest martwy i nie da się go kliknąć z wstążki.</li>
+</ul></article><article class="macro-card" data-cat="5. Obraz i kadr" data-cat-id="5-obraz-i-kadr" data-search="14. wypełnij i przesuń kadr 5. obraz i kadr"><h3 class="macro-title" id="14-wypenij-i-przesun-kadr"><span class="num">14</span><span>Wypełnij i Przesuń Kadr</span><span class="cat-label">5. Obraz i kadr</span></h3><ul>
+<li><strong>Co robi:</strong> Wypełnia cały slajd zaznaczonym obiektem (tryb okładka, cover) i od razu otwiera tryb Przytnij, żebyś mógł przesuwać kadr myszką.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Zaznacz dokładnie jeden obiekt.<br/>
+  2. Kliknij przycisk.<br/>
+  3. Jeśli to Freeform, kształt albo grupa, potwierdź ostrzeżenie o zamianie na PNG (Tak / Nie).<br/>
+  4. PowerPoint otworzy tryb Przytnij (dla obrazka <code>PictureCrop</code>, dla wideo <code>VideoCrop</code>). Przeciągnij obrazek wewnątrz ramki, żeby ustawić kadr.<br/>
+  5. Kliknij poza obrazkiem albo naciśnij Esc, żeby wyjść z trybu Przytnij.</li>
+<li><strong>Jak działa, obrazki i wideo (ścieżka natywna):</strong></li>
+<li>Dotyczy: zwykły obrazek, obrazek podlinkowany, symbol zastępczy ze zdjęciem, lokalne wideo i symbol zastępczy z wideo.</li>
+<li>Nie zamienia na PNG. Resetuje przycięcie do zera, odczytuje prawdziwy rozmiar obrazu (<code>Crop.PictureWidth</code> / <code>PictureHeight</code>, dla zwykłego obrazka po <code>ScaleWidth/Height = 1</code>), liczy skalę <code>max(szerokość slajdu / szerokość obrazu, wysokość slajdu / wysokość obrazu)</code>, ustawia ramkę na cały slajd (<code>ShapeLeft = 0</code>, <code>ShapeTop = 0</code>, <code>ShapeWidth = szerokość slajdu</code>, <code>ShapeHeight = wysokość slajdu</code>) i obrazek większy niż ramka, z przesunięciem 0,0. Potem blokuje proporcje i otwiera Przytnij.</li>
+<li>Dzięki temu nie tracisz jakości ani edytowalności. Przycięcie jest odwracalne: możesz je wyzerować w Formatuj obraz.</li>
+<li><strong>Jak działa, Freeform i pozostałe obiekty (ścieżka PNG):</strong></li>
+<li>Dotyczy: Freeform, kształty, grupy, wykresy, SmartArt i inne obiekty bez natywnego przycinania.</li>
+<li>Najpierw pyta, czy zamienić na PNG. Jeśli wybierzesz Nie, nic się nie stanie.</li>
+<li>Jeśli wybierzesz Tak, liczy wizualny prostokąt dla obróconych kształtów, wyłącza <code>AutoSize = Dopasuj kształt do tekstu</code>, skaluje kształt do trybu okładka, kopiuje go do schowka i wkleja jako PNG (<code>PasteSpecial ppPastePNG</code>). Nowy PNG przycina do całego slajdu tak samo jak obrazek, ustawia go na pierwotnej pozycji w kolejności warstw (<code>ZOrder</code>) i usuwa oryginał (stała <code>USUN_ORYGINAL = True</code>) albo go ukrywa, jeśli stała jest <code>False</code>.</li>
+<li>Potem otwiera <code>PictureCrop</code> na nowym PNG.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa bez zaznaczenia ani przy wielu zaznaczonych obiektach. Musisz najpierw zgrupować kilka obiektów ręcznie, jeśli chcesz je wypełnić razem.</li>
+<li>Nie działa na wideo online (np. YouTube, <code>msoWebVideo</code>). Blokuje z komunikatem. Wideo online nie obsługuje przycinania w PowerPoint.</li>
+<li>Nie działa na dźwięku ani na innych multimedialnych obiektach, które nie są filmem. Blokuje z komunikatem.</li>
+<li>Nie zachowuje edytowalności po zamianie na PNG. Tracisz punkty Freeform, tekst, formatowanie kształtu, animacje, hiperłącza, tekst alternatywny i tagi (w tym tagi źródła z Wstaw plik). Tego nie da się cofnąć inaczej niż przez Cofnij.</li>
+<li>Nie zachowuje jakości wektorowej po zamianie na PNG. Powiększanie takiego PNG po fakcie będzie pikselować.</li>
+<li>Nadpisuje schowek (Copy). Jeśli masz coś ważnego w schowku, stracisz to.</li>
+<li>Jeśli schowek jest zajęty albo <code>PasteSpecial</code> się nie uda, pokaże Błąd schowka i nic nie zmieni.</li>
+<li>Nie działa na obiekcie o zerowej szerokości albo wysokości, np. idealnie prostej linii. Pokaże Nie można dopasować.</li>
+<li>Nie ustawia kadru samo. Tylko otwiera tryb Przytnij. Kadr musisz ustawić ręcznie myszką. Jeśli wyjdziesz z trybu bez przesunięcia, obrazek zostanie wyśrodkowany.</li>
+<li>Nie działa w widoku Sortowania slajdów ani w widoku Wzorca. Musi być widok Normalny.</li>
+<li>Dla wideo przycinanie działa inaczej niż dla obrazka. Zależnie od wersji PowerPointa uchwyty Przytnij dla wideo mogą zachowywać się inaczej, a plakat wideo może się nie odświeżyć.</li>
+<li>Dla symboli zastępczych odczyt rozmiaru zależy od <code>Crop.PictureWidth</code>. Jeśli PowerPoint zwróci 0, makro weźmie <code>Width</code> / <code>Height</code> ramki jako awaryjne.</li>
+<li>Jeśli natywne przycięcie się nie uda (błąd), makro pokaże ostrzeżenie i wyjdzie bez zamiany na PNG. Nie próbuje wtedy ścieżki PNG.</li>
+</ul><hr/></article><h2 class="section-title" id="6-siatka-i-widok">6. Siatka i widok<a class="anchor" href="#6-siatka-i-widok">#</a></h2>
+<article class="macro-card" data-cat="6. Siatka i widok" data-cat-id="6-siatka-i-widok" data-search="15. siatka 6. siatka i widok"><h3 class="macro-title" id="15-siatka"><span class="num">15</span><span>Siatka</span><span class="cat-label">6. Siatka i widok</span></h3><ul>
+<li><strong>Co robi:</strong> Rysuje na bieżącym slajdzie linie pomocnicze w formie siatki, na wierzchu wszystkich obiektów. Do wyrównywania kompozycji na oko.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Przejdź na slajd, na którym chcesz siatkę.<br/>
+  2. Kliknij Siatka.<br/>
+  3. Wybierz siatkę: wpisz numer 1-11 albo własny układ, np. <code>5x3</code>. Domyślnie 1, czyli 3x2.<br/>
+  4. Wybierz kolor linii: wpisz cyfrę 1-10. Domyślnie 5, czyli żółty.<br/>
+  5. Wybierz grubość linii w px: wpisz numer 1-6 albo wartość w px, np. <code>2.5</code>. Domyślnie 5, czyli 4 px.<br/>
+  6. Siatka pojawi się na slajdzie.</li>
+<li><strong>Preset siatki:</strong> 1 - 3x2 (domyślna), 2 - 2x2, 3 - 3x3, 4 - 4x2, 5 - 4x3, 6 - 4x4, 7 - 6x3, 8 - 8x4, 9 - 12x6, 10 - 16x9, 11 - 32x18. Własny układ rozumie <code>5x3</code>, <code>5 x 3</code>, <code>5*3</code>, <code>5x3</code> z znakiem mnożenia.</li>
+<li><strong>Kolory:</strong> 1 - Czerwony (220,50,50), 2 - Niebieski (0,120,215), 3 - Zielony (30,150,70), 4 - Pomarańczowy (235,120,0), 5 - Żółty (255,220,0), 6 - Biały, 7 - Fioletowy, 8 - Cyjan, 9 - Szary, 10 - Czarny.</li>
+<li><strong>Grubość:</strong> 1 - 1 px, 2 - 1,5 px, 3 - 2 px, 4 - 3 px, 5 - 4 px (domyślnie), 6 - 6 px. Własna wartość od 0 do 100 px. Przeliczenie px na punkty: <code>pt = px * 0.75</code> (przy 96 DPI).</li>
+<li><strong>Jak działa:</strong> Najpierw usuwa starą siatkę z tego slajdu (kształty o nazwie <code>SiatkaWierzch</code>). Potem dodaje linie <code>AddLine</code> dla każdej wewnętrznej linii pionowej i poziomej. Każda linia ma kolor, grubość i przezroczystość 0.35. Każda linia jest wysyłana na wierzch (<code>BringToFront</code>).</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa na wszystkich slajdach naraz. Tylko na bieżącym. Na każdym slajdzie musisz kliknąć osobno.</li>
+<li>Nie jest prowadnicą PowerPointa. To są zwykłe kształty linii. Nie ma przyciągania do nich. Obiekty nie będą się do nich przyciągać.</li>
+<li>Nie jest ukryta w pokazie slajdów. Siatka będzie widoczna w pokazie, w eksporcie do PDF / MP4 i na wydruku, jeśli jej nie usuniesz przyciskiem Usuń Siatkę.</li>
+<li>Nie jest zablokowana. Możesz ją przypadkowo przesunąć, usunąć albo zaznaczyć. Nie ma blokady kształtu.</li>
+<li>Nie zapisuje ustawień. Za każdym razem pytasz od nowa o układ, kolor i grubość.</li>
+<li>Nie ma linii przerywanych, etykiet ani podziału na równe marginesy. Tylko równy podział slajdu na kolumny i wiersze.</li>
+<li>Przy bardzo gęstej siatce (np. 100x100) utworzy prawie 200 linii i może zamulić slajd. Nie ma górnego limitu poza <code>cols &gt;= 1</code> i <code>rows &gt;= 1</code>.</li>
+<li>Usuwa kształty o nazwie <code>SiatkaWierzch</code>. Jeśli masz własny kształt o takiej nazwie, zostanie usunięty.</li>
+<li>Anulowanie (puste okno) po prostu wychodzi. Przy błędnym kolorze (np. litera zamiast liczby) makro wychodzi cicho, bez komunikatu, przez obsługę błędów.</li>
+<li>Nie działa, jeśli nie ma aktywnego okna ani aktywnego slajdu.</li>
+</ul></article><article class="macro-card" data-cat="6. Siatka i widok" data-cat-id="6-siatka-i-widok" data-search="16. usuń siatkę 6. siatka i widok"><h3 class="macro-title" id="16-usun-siatke"><span class="num">16</span><span>Usuń Siatkę</span><span class="cat-label">6. Siatka i widok</span></h3><ul>
+<li><strong>Co robi:</strong> Usuwa siatkę z bieżącego slajdu.</li>
+<li><strong>Jak użyć:</strong> Przejdź na slajd z siatką. Kliknij Usuń Siatkę. Linie znikną.</li>
+<li><strong>Jak działa:</strong> Usuwa wszystkie kształty o nazwie <code>SiatkaWierzch</code> na bieżącym slajdzie, od końca do początku.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie usuwa siatki z innych slajdów. Musisz przejść na każdy slajd i kliknąć osobno.</li>
+<li>Nie znajdzie siatki, jeśli linie zostały zgrupowane, rozgrupowane i przemianowane albo ręcznie przemianowane. Szuka tylko dokładnej nazwy <code>SiatkaWierzch</code>.</li>
+<li>Nie cofa usunięcia inaczej niż przez Ctrl+Z. Po zapisaniu i zamknięciu nie da się przywrócić.</li>
+<li>Nie usuwa innych linii pomocniczych. Tylko te utworzone przyciskiem Siatka.</li>
+</ul></article><article class="macro-card" data-cat="6. Siatka i widok" data-cat-id="6-siatka-i-widok" data-search="17. widok 100% 6. siatka i widok"><h3 class="macro-title" id="17-widok-100"><span class="num">17</span><span>Widok 100%</span><span class="cat-label">6. Siatka i widok</span></h3><ul>
+<li><strong>Co robi:</strong> Dopasowuje slajd do okna.</li>
+<li><strong>Jak użyć:</strong> Kliknij przycisk. Zaznaczenie zostanie odznaczone, a slajd dopasuje się do okna.</li>
+<li><strong>Jak działa:</strong> Odznacza zaznaczenie, jeśli jakieś jest, i ustawia <code>View.ZoomToFit = True</code>. Jeśli to się nie uda, ustawia <code>Zoom = 85</code>.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Mimo nazwy przycisku nie ustawia 100%. Ustawia dopasowanie do okna. Na dużym monitorze może to być np. 120%, a na małym 70%. Awaryjnie ustawia 85%, też nie 100%.</li>
+<li>Nie przywraca poprzedniego zoomu. Nie zapamiętuje, jaki zoom był przed kliknięciem.</li>
+<li>Nie działa w pokazie slajdów. Działa tylko w widoku edycji.</li>
+<li>Nie działa, jeśli nie ma aktywnego okna.</li>
+<li>Jeśli chcesz dokładnie 100%, ustaw je ręcznie suwakiem zoomu w prawym dolnym rogu albo w Widok, Zoom.</li>
+</ul><hr/></article><h2 class="section-title" id="7-formatuj-i-to-slajdu">7. Formatuj i tło slajdu<a class="anchor" href="#7-formatuj-i-to-slajdu">#</a></h2>
+<article class="macro-card" data-cat="7. Formatuj i tło slajdu" data-cat-id="7-formatuj-i-to-slajdu" data-search="18. formatuj 7. formatuj i tło slajdu"><h3 class="macro-title" id="18-formatuj"><span class="num">18</span><span>Formatuj</span><span class="cat-label">7. Formatuj i tło slajdu</span></h3><ul>
+<li><strong>Co robi:</strong> Otwiera odpowiednie okno Formatuj dla tego, co jest zaznaczone, i dopilnowuje Okienka zaznaczania. Na wstążce obok siebie są dwa osobne przyciski: Formatuj i Obrazek Jako Tło. Ten opis dotyczy tylko przycisku Formatuj.</li>
+<li><strong>Makra w kodzie:</strong> <code>FormatujObrazWideoKsztaltTekst</code> oraz <code>FormatKsztaltuIOkienkoZaznaczania</code>. Oba dotyczą formatowania zaznaczenia, więc opis poniżej łączy obie procedury.</li>
+<li><strong>Jak użyć:</strong> Zaznacz obrazek, kształt albo ustaw kursor w tekście. Kliknij Formatuj. Pojawi się okno Formatuj albo efekty tekstowe.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Jeśli edytujesz tekst (kursor w tekście), otwiera efekty tekstowe przez menu kontekstowe: Shift+F10, potem klawisz <code>u</code>.</li>
+<li>Jeśli zaznaczony jest jeden kształt tekstowy albo kształt z tekstem, zaznacza cały tekst w kształcie i otwiera efekty tekstowe tak samo.</li>
+<li>Jeśli zaznaczony jest kształt, otwiera okno Formatuj kształt (<code>ShapeFormatDialog</code>) i upewnia się, że Okienko zaznaczania jest włączone (<code>SelectionPane</code>). Jeśli okienko nie jest otwarte, je otwiera.</li>
+<li>W pozostałych przypadkach otwiera Formatuj obraz (<code>PictureFormatDialog</code>), a jeśli się nie uda, Formatuj kształt (<code>ShapeFormatDialog</code>).</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie obsługuje wielu zaznaczonych kształtów. Przy wielu kształtach pójdzie ścieżką obrazka, a nie formatowania kształtu.</li>
+<li>Nie ma osobnego okna Formatuj wideo. Dla wideo też otworzy Formatuj obraz, a w razie błędu Formatuj kształt.</li>
+<li>Otwieranie efektów tekstowych przez <code>SendKeys "+{F10}u"</code> jest kruche. Zależy od polskiej wersji menu kontekstowego i od tego, co jest pod klawiszem <code>u</code>. Przy innej wersji językowej albo innym układzie menu naciśnie zły element.</li>
+<li>Bez zaznaczenia pokaże: Zaznacz obraz lub pole tekstowe na slajdzie. Natomiast procedura kształtu i okienka bez zaznaczenia nic nie robi, bez komunikatu.</li>
+<li>Błędy w procedurze kształtu i okienka są ukrywane przez <code>On Error Resume Next</code>, więc jeśli dialog się nie otworzy, nie dowiesz się dlaczego.</li>
+<li>Nie formatuje tła slajdu. Do tła służy następny przycisk, Obrazek Jako Tło, oraz przycisk 25 Formatuj Tło w sekcji 9.</li>
+</ul></article><article class="macro-card" data-cat="7. Formatuj i tło slajdu" data-cat-id="7-formatuj-i-to-slajdu" data-search="19. obrazek jako tło 7. formatuj i tło slajdu"><h3 class="macro-title" id="19-obrazek-jako-to"><span class="num">19</span><span>Obrazek Jako Tło</span><span class="cat-label">7. Formatuj i tło slajdu</span></h3><ul>
+<li><strong>Co robi:</strong> Ustawia zaznaczony obrazek, kształt, Freeform albo grupę jako tło wybranych slajdów.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Zaznacz dokładnie jeden obiekt na slajdzie.<br/>
+  2. Kliknij przycisk.<br/>
+  3. Przeczytaj ostrzeżenie. Jeśli chcesz zachować oryginał, najpierw zrób kopię prezentacji.<br/>
+  4. Wpisz slajdy: puste (Enter) oznacza bieżący, pojedynczy numer oznacza jeden slajd, zakres <code>1-3</code> oznacza od-do, lista <code>1,3,5</code> oznacza wybrane. Możesz łączyć, np. <code>1-3,5</code>.<br/>
+  5. Kliknij OK. Tło ustawi się na wybranych slajdach, a oryginał zniknie z bieżącego slajdu, jeśli bieżący slajd był w zakresie.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Dla obrazków: dopasowuje i przycina obrazek do proporcji slajdu (tryb okładka), tak jak Wypełnij i Przesuń Kadr, ale bez otwierania trybu Przytnij.</li>
+<li>Dla pozostałych obiektów: robi duplikat kształtu (<code>Duplicate</code>), skaluje duplikat do trybu okładka, eksportuje go do PNG w <code>%TEMP%</code> (<code>ppt_tlo_raw_...png</code>), wczytuje ten PNG z powrotem jako obrazek, przycina go do dokładnych proporcji slajdu i eksportuje ponownie do <code>ppt_tlo_...png</code>.</li>
+<li>Potem dla każdego wybranego slajdu ustawia: <code>FollowMasterBackground = False</code>, <code>Background.Fill.UserPicture = plik PNG</code>.</li>
+<li>Usuwa pliki tymczasowe w <code>%TEMP%</code>.</li>
+<li>Jeśli stała <code>USUN_ZAZNACZONY_OBIEKT = True</code> i bieżący slajd jest w zakresie, usuwa oryginalny kształt.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa na wideo ani dźwięku. Wideo i multimedia są blokowane komunikatem, bo zamiana filmu na statyczne tło PNG nie ma sensu.</li>
+<li>Nie zachowuje oryginału. Oryginał jest usuwany z bieżącego slajdu, jeśli bieżący slajd jest w zakresie. Jeśli bieżący slajd nie jest w zakresie, oryginał zostaje.</li>
+<li>Nie da się tła normalnie zaznaczyć, przesunąć ani zobaczyć w Okienku zaznaczania. Tło nie jest kształtem. Usunięcie tła to tylko przycisk Usuń Tło albo Projektowanie, Style tła, Formatuj tło, Resetuj tło albo Widok, Wzorzec slajdów.</li>
+<li>Nie zachowuje edytowalności. Kształt staje się płaskim PNG. Tekst w kształcie przestaje być tekstem, Freeform przestaje być wektorem.</li>
+<li>Nie zachowuje animacji, hiperłączy ani tagów źródła. Tło nie ma tagów, więc Odczytaj dane pliku nic o nim nie pokaże.</li>
+<li>Nie współdzieli pliku tła między slajdami. Każdy wybrany slajd dostaje własną kopię obrazu tła. Plik prezentacji rośnie z liczbą slajdów.</li>
+<li>Nie dopasowuje się do zmiany rozmiaru slajdu. Jeśli zmienisz rozmiar slajdu z 16:9 na 4:3, tło się rozciągnie albo zniekształci. Trzeba je ustawić od nowa.</li>
+<li>Nie ma podglądu przed zastosowaniem. Nie zobaczysz, jak tło będzie wyglądać, zanim klikniesz OK.</li>
+<li>Nie działa na obiekcie o zerowej szerokości albo wysokości, np. idealnie prostej linii.</li>
+<li>Nie działa, jeśli folder <code>%TEMP%</code> jest niezapisywalny albo eksport kształtu do PNG się nie uda.</li>
+<li>Parser zakresu zamienia średnik na przecinek i pauzy na myślnik, odwrócony zakres zamienia na rosnący. Nieprawidłowy numer albo zakres przerywa całość komunikatem Błąd zakresu.</li>
+<li>Anulowanie (przycisk Anuluj) przerywa bez zmian.</li>
+</ul></article><article class="macro-card" data-cat="7. Formatuj i tło slajdu" data-cat-id="7-formatuj-i-to-slajdu" data-search="20. usuń tło 7. formatuj i tło slajdu"><h3 class="macro-title" id="20-usun-to"><span class="num">20</span><span>Usuń Tło</span><span class="cat-label">7. Formatuj i tło slajdu</span></h3><ul>
+<li><strong>Co robi:</strong> Usuwa indywidualne tło z wybranych slajdów i przywraca tło wzorca.</li>
+<li><strong>Jak użyć:</strong> Przejdź na slajd albo zaznacz slajdy w Sortowaniu slajdów. Kliknij przycisk. Wpisz slajdy (puste oznacza bieżący, <code>1-3</code> zakres, <code>1,3,5</code> wybrane) i kliknij OK.</li>
+<li><strong>Jak działa:</strong> Dla każdego wybranego slajdu ustawia <code>FollowMasterBackground = True</code>. Slajd wraca do tła z Wzorca slajdów.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie ustawia białego tła. Przywraca tło wzorca. Jeśli wzorzec ma obrazek albo kolor, ten obrazek albo kolor wróci.</li>
+<li>Nie usuwa tła z całego pliku naraz bez wpisania zakresu. Puste pole oznacza tylko bieżący slajd.</li>
+<li>Nie usuwa kształtów, które tylko wyglądają jak tło, ale są normalnymi kształtami na slajdzie. Usuwa tylko właściwe <code>Background.Fill</code>.</li>
+<li>Nie usuwa nieużywanego obrazu tła z pliku. PowerPoint może trzymać obraz w pliku nawet po usunięciu tła.</li>
+<li>Nie działa, jeśli nie ma otwartej prezentacji albo nie ma slajdów.</li>
+<li>Wymuszenie czysto białego tła wymaga edycji kodu: w źródle jest zakomentowany blok, który ustawia <code>FollowMasterBackground = False</code>, <code>Fill.Solid</code>, <code>ForeColor = biały</code>.</li>
+</ul><hr/></article><h2 class="section-title" id="8-logo-elementy-spis-tresci-wzorzec">8. Logo, elementy, spis treści, wzorzec<a class="anchor" href="#8-logo-elementy-spis-tresci-wzorzec">#</a></h2>
+<article class="macro-card" data-cat="8. Logo, elementy, spis treści, wzorzec" data-cat-id="8-logo-elementy-spis-tresci-wzorzec" data-search="21. logo wszędzie 8. logo, elementy, spis treści, wzorzec"><h3 class="macro-title" id="21-logo-wszedzie"><span class="num">21</span><span>Logo Wszędzie</span><span class="cat-label">8. Logo, elementy, spis treści, wzorzec</span></h3><ul>
+<li><strong>Co robi:</strong> Wstawia to samo logo na wybranych slajdach, w tej samej pozycji i rozmiarze, albo usuwa logo z wybranych slajdów.</li>
+<li><strong>Jak użyć, wstawianie:</strong><br/>
+  1. Kliknij Logo Wszędzie.<br/>
+  2. Wpisz <code>1</code> (Wstaw logo).<br/>
+  3. Wybierz plik logo w oknie wyboru.<br/>
+  4. PowerPoint utworzy na końcu prezentacji slajd podglądu z logo na środku, szerokość 120 pt, z zachowaniem proporcji. Przejdziesz na ten slajd i pojawi się okienko <code>frmLogo</code>.<br/>
+  5. Przeciągnij logo myszką i zmień rozmiar uchwytami. Proporcje zachowują się same, bo <code>LockAspectRatio = True</code>.<br/>
+  6. Kliknij ZATWIERDŹ w okienku. Logo skopiuje się na docelowe slajdy w tej samej pozycji i rozmiarze.</li>
+<li><strong>Jak użyć, usuwanie:</strong><br/>
+  1. Kliknij Logo Wszędzie.<br/>
+  2. Wpisz <code>2</code> (Usuń logo).<br/>
+  3. Wybierz: 1 - Usuń na wszystkich slajdach, 2 - Usuń na zakresie albo wybranych.<br/>
+  4. Przy opcji 2 wpisz zakres, np. <code>1-3</code>, <code>1,3,10</code> albo <code>1-3,5,8-10</code>.<br/>
+  5. Potwierdź komunikat z liczbą znalezionych logo.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Podgląd to prawdziwy slajd na końcu prezentacji, w układzie Pusty, z tagiem <code>LOGO_PODGLAD_SLIDE = 1</code>. Logo na nim ma nazwę <code>LOGO_PODGLAD</code> i tagi <code>LOGO_Sciezka</code> (ścieżka pliku) oraz <code>LOGO_Ratio</code> (stosunek wysokości do szerokości).</li>
+<li>Jeśli slajd podglądu już istnieje, kliknięcie Logo Wszędzie nie zaczyna od nowa, tylko wraca na slajd podglądu i pokazuje formularz <code>frmLogo</code>.</li>
+<li>Usuwanie liczy kształty o nazwach <code>LOGO_WSTAWIONE</code> albo <code>LOGO_PODGLAD</code> na wybranych slajdach, pyta o potwierdzenie i usuwa je.</li>
+<li>Parser zakresu deduplikuje numery. Nieprawidłowe albo poza zakresem numery są cicho pomijane.</li>
+<li>Wstawianie używa <code>AddPicture</code> z osadzeniem, nie linkiem. Logo jest kopiowane do każdego slajdu, więc plik rośnie z liczbą slajdów.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie działa bez formularza <code>frmLogo</code>. Kod formularza z przyciskiem ZATWIERDŹ nie jest w wklejonym wycinku kodu. Bez formularza w dodatku wstawianie się zatrzyma.</li>
+<li>Nie obsługuje plików <code>svg</code>, <code>webp</code>, <code>heic</code>, <code>avif</code>. Okno wyboru dopuszcza tylko <code>png</code>, <code>jpg</code>, <code>jpeg</code>, <code>gif</code>, <code>bmp</code>, <code>tif</code>, <code>emf</code>, <code>wmf</code>.</li>
+<li>Nie wstawia logo do wzorca. Logo to kształt na każdym slajdzie osobno, nie element wzorca. Jeśli dodasz nowy slajd po wstawieniu logo, nowy slajd logo nie będzie miał.</li>
+<li>Nie aktualizuje logo po zmianie. Jeśli chcesz inne logo, musisz usunąć stare i wstawić nowe. Nie ma opcji Zamień logo.</li>
+<li>Nie znajdzie logo do usunięcia, jeśli je przemianujesz, zgrupujesz albo wkleisz standardowym Ctrl+V. Usuwanie szuka tylko dokładnych nazw <code>LOGO_WSTAWIONE</code> i <code>LOGO_PODGLAD</code>.</li>
+<li>Slajd podglądu zostaje w prezentacji, jeśli zamkniesz formularz bez zatwierdzenia albo zamkniesz PowerPoint. Trzeba go usunąć ręcznie, inaczej pojawi się w pokazie, w eksporcie i na wydruku.</li>
+<li>Usuwanie nie usuwa pustego slajdu podglądu. Usuwa tylko kształt logo. Pusty slajd po podglądzie może zostać.</li>
+<li>Pozycja i rozmiar są brane z podglądu 1:1. Jeśli przesuniesz logo poza slajd na podglądzie, na wszystkich slajdach też będzie poza slajdem.</li>
+<li>Nie działa, jeśli prezentacja nie ma slajdów.</li>
+<li>Zmienne globalne <code>gSciezkaLogo</code>, <code>gSlajdy</code>, <code>gRatio</code> znikają po resecie VBA. Po resecie trzeba zacząć od nowa.</li>
+</ul></article><article class="macro-card" data-cat="8. Logo, elementy, spis treści, wzorzec" data-cat-id="8-logo-elementy-spis-tresci-wzorzec" data-search="22. lista elementów 8. logo, elementy, spis treści, wzorzec"><h3 class="macro-title" id="22-lista-elementow"><span class="num">22</span><span>Lista Elementów</span><span class="cat-label">8. Logo, elementy, spis treści, wzorzec</span></h3><ul>
+<li><strong>Co robi:</strong> Wypakowuje wszystkie elementy slajdu do folderu: podgląd, teksty, tabele, dane wykresów, kształty jako PNG oraz oryginalne media (obrazki, wideo, audio) bez zmiany jakości.</li>
+<li><strong>Jak użyć:</strong> Wybierz slajd albo slajdy i kliknij przycisk. Wybierz folder. W folderze pojawią się podfoldery <code>NN_&lt;NazwaPrezentacji&gt;\</code> z plikami.</li>
+<li><strong>Co znajdziesz w folderze:</strong></li>
+<li><code>00_Podglad_slajdu.png</code> (1920x1080), podgląd całego slajdu.</li>
+<li><code>00_Tlo_slajdu.png</code>, jeśli tło slajdu jest obrazkiem.</li>
+<li>Pliki tekstowe: <code>NN_01_Tekst_&lt;NazwaKształtu&gt;.txt</code> dla każdego kształtu z tekstem.</li>
+<li>Tabele: <code>NN_01_Tabela_&lt;Nazwa&gt;.txt</code>, wiersze z separatorem tabulacji.</li>
+<li>Wykresy: <code>NN_01_WykresDane_&lt;Nazwa&gt;.txt</code>, z nazwami serii i wartościami.</li>
+<li>Kształty Freeform i AutoShape: <code>NN_01_Ksztalt_&lt;Nazwa&gt;.png</code>.</li>
+<li>Media oryginalne: <code>NN_01_&lt;NazwaKształtu&gt;.&lt;ext&gt;</code>, np. <code>01_01_Zdjecie.jpg</code>, <code>01_02_Film.mp4</code>, <code>01_03_Dzwiek.mp3</code>.</li>
+<li><code>_info.txt</code> z podsumowaniem: źródło, data, liczba mediów z ZIP, liczba kształtów PNG i liczba plików tekstowych.</li>
+<li><strong>Jak działa:</strong> To ten sam mechanizm, co opcja 4 w Eksportuj Slajdy Pojedynczo (<code>WypakujElementySlajdu</code>). Rozpakowuje PPTX jako ZIP, czyta relacje slajdu i kopiuje media z <code>ppt\media\</code> pod nazwami kształtów. Grupy przeszukuje rekurencyjnie.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie wyciąga plików tylko podlinkowanych. Tylko osadzone media są w ZIP.</li>
+<li>Nie wyciąga tekstu z obrazków (brak OCR), z plików OLE ani z danych osadzonego Excela poza wartościami serii wykresu.</li>
+<li>Nie zachowuje formatowania tabel ani tekstu. Tekst trafia do TXT bez pogrubień, kolorów i rozmiarów.</li>
+<li>Nie wyciąga komentarzy, tekstu alternatywnego, nazw slajdów ani notatek.</li>
+<li>Kształty Freeform i AutoShape trafiają do PNG, nie do wektora. Nie da się ich edytować jako kształtów po wypakowaniu.</li>
+<li>Nie wyciąga elementów ze wzorca ani z notatek. Tylko z samego slajdu.</li>
+<li>Nazwy plików są czyszczone z niedozwolonych znaków (<code>\ / : * ? " &lt; &gt; |</code>) i obcinane do 60 znaków. Długie nazwy kształtów mogą się powtarzać.</li>
+<li>Uwaga do kodu: w wklejonym wycinku nie ma osobnej procedury startowej tylko dla tego przycisku. Opis oparty jest na wspólnym mechanizmie <code>WypakujElementySlajdu</code>, używanym też przez Eksportuj Slajdy Pojedynczo. Jeśli Twój przycisk woła inną procedurę, sprawdź jej nazwę w RibbonX.</li>
+</ul></article><article class="macro-card" data-cat="8. Logo, elementy, spis treści, wzorzec" data-cat-id="8-logo-elementy-spis-tresci-wzorzec" data-search="23. utwórz spis treści 8. logo, elementy, spis treści, wzorzec"><h3 class="macro-title" id="23-utworz-spis-tresci"><span class="num">23</span><span>Utwórz Spis Treści</span><span class="cat-label">8. Logo, elementy, spis treści, wzorzec</span></h3><ul>
+<li><strong>Co robi:</strong> Tworzy na początku prezentacji 1 albo więcej slajdów Spis treści z numerowaną listą tytułów wszystkich pozostałych slajdów, z hiperłączami do tych slajdów i przyciskiem Odśwież. Przy dużej liczbie slajdów sam dzieli spis na kolumny i na kolejne slajdy spisu.</li>
+<li><strong>Jak użyć:</strong> Kliknij przycisk. Pojawią się slajdy spisu na początku. W pokazie slajdów kliknij tytuł na liście, żeby przejść do slajdu. Żeby odświeżyć spis po zmianie tytułów albo kolejności, kliknij przycisk Odśwież spis treści na pierwszym slajdzie spisu (w pokazie) albo kliknij przycisk Utwórz Spis Treści na wstążce.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Najpierw zbiera wpisy PRZED usunięciem starego spisu. Dla każdego slajdu, który nie jest spisem, zapisuje <code>SlideID</code> i tytuł w formacie <code>01.  Tytuł</code>.</li>
+<li>Potem usuwa WSZYSTKIE stare slajdy spisu, od końca. Stary spis rozpoznaje po tagu <code>TOC_Spis = 1</code> albo po kształcie o nazwie <code>TOC_Lista*</code> lub <code>TOC_Odswiez</code> (funkcja <code>CzyToSpis</code>). Nie rozpoznaje go po tytule.</li>
+<li>Parametry układu: margines lewy 50, prawy 50, góra 110, rezerwa dolna 70 na przycisk, odstęp między kolumnami 30. Szerokość użyteczna to szerokość slajdu minus 100, wysokość użyteczna to wysokość slajdu minus 110 minus 70.</li>
+<li>Wybiera układ: próbuje po kolei 1 kolumnę z Calibri 18, 2 kolumny z Calibri 16, 3 kolumny z Calibri 14. Bierze najmniejszą liczbę kolumn, która mieści wszystko na 1 slajdzie spisu (funkcja <code>PoliczSlajdy</code>). Jeśli żaden układ nie mieści się na 1 slajdzie, zostaje przy 3 kolumnach i 14 pt i tworzy więcej slajdów spisu.</li>
+<li>Szerokość kolumny: <code>(szerokość użyteczna - (liczba kolumn - 1) * 30) / liczba kolumn</code>.</li>
+<li>Najpierw tworzy WSZYSTKIE slajdy spisu, żeby indeksy docelowe były stabilne. Wstawia je na pozycjach 1 do N w układzie Tylko tytuł, z tagiem <code>TOC_Spis = 1</code>. Pierwszy ma tytuł <code>Spis treści</code>, kolejne <code>Spis treści (cd.)</code>. Tytuł ma czcionkę Calibri.</li>
+<li>Potem wypełnia slajdy kolumna po kolumnie. Dla każdej kolumny dopasowuje, ile kolejnych wpisów się zmieści (funkcja <code>DopasujDoKolumny</code>), i tworzy osobne pole tekstowe o nazwie <code>TOC_Lista_&lt;nr slajdu spisu&gt;_&lt;nr kolumny&gt;</code>, na pozycji <code>50 + (kolumna - 1) * (szerokość kolumny + 30)</code>, góra 110, szerokość kolumny, wysokość użyteczna. Pole ma <code>WordWrap = True</code>, <code>AutoSize = ppAutoSizeNone</code>, marginesy 0.</li>
+<li>Buduje listę: dla każdego slajdu poza spisem bierze tytuł z kształtu tytułu (pierwsza linia) albo, jeśli tytułu nie ma, z pierwszego kształtu z tekstem (pierwsza linia, obcięta do 80 znaków + <code>...</code>), albo <code>Slajd X (bez tytułu)</code>.</li>
+<li>Format wpisu: <code>01.  Tytuł</code>, jeden akapit na slajd. Czcionka Calibri w wybranym rozmiarze 18, 16 albo 14, odstęp po akapicie 6, kolor niebieski RGB(5,99,193).</li>
+<li>Każdy akapit dostaje hiperłącze do slajdu docelowego (<code>SubAddress = SlideID,SlideIndex,Nazwa bez przecinków</code>).</li>
+<li>Przycisk Odśwież jest tylko na pierwszym slajdzie spisu. To zaokrąglony prostokąt w prawym dolnym rogu (170x32, pozycja: szerokość slajdu minus 210, wysokość slajdu minus 50), z tekstem Odśwież spis treści, białym pogrubionym 12, wypełnieniem niebieskim. Kliknięcie w pokazie woła makro <code>UtworzSpisTresci</code>.</li>
+<li>Na końcu pokazuje komunikat: Spis treści gotowy. Wpisów: N, kolumn: K, slajdów spisu: M.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie aktualizuje się sam. To zwykłe slajdy, nie pole automatyczne. Po zmianie tytułu, dodaniu albo usunięciu slajdu musisz kliknąć Odśwież albo uruchomić makro ponownie.</li>
+<li>Maksymalnie 3 kolumny i minimalna czcionka 14. Poniżej 14 nie schodzi. Jeśli spis nadal się nie mieści, tworzy kolejne slajdy spisu o tytule <code>Spis treści (cd.)</code>.</li>
+<li>Wysokość wpisu jest szacowana, nie mierzona (funkcja <code>WysokoscWpisu</code>: znaki w linii to szerokość kolumny podzielona przez <code>czcionka * 0.55</code>, minimum 10 znaków, linie to długość tekstu podzielona przez znaki w linii plus 1, wysokość to linie razy <code>czcionka * 1.35 + 6</code>). Przy bardzo długich słowach bez spacji albo szerokich znakach kolumna może wyjść inaczej niż w szacunku.</li>
+<li>Nie uwzględnia ukrytych slajdów osobno. Ukryte slajdy też trafią do spisu.</li>
+<li>Nie uwzględnia nazw sekcji ani numerów slajdów. Numeracja to kolejna liczba 01, 02, 03, bez związku z numerem slajdu po wstawieniu spisu.</li>
+<li>Nie działa przycisk Odśwież w wyeksportowanym PPTX bez makr. PPTX gubi VBA, więc przycisk nic nie zrobi. Działa tylko w pliku z makrami (<code>.pptm</code> / <code>.ppam</code>) i przy włączonych makrach.</li>
+<li>Nie działa przycisk Odśwież w widoku edycji tak jak w pokazie. W edycji kliknięcie przycisku zaznacza kształt, a nie uruchamia makro. Odświeżanie w edycji to przycisk na wstążce.</li>
+<li>Ręczne poprawki spisu znikną po odświeżeniu. Odświeżenie usuwa całe slajdy spisu i buduje je od nowa, więc zniknie też wszystko, co dopisałeś ręcznie na slajdzie spisu.</li>
+<li>Slajd o tytule <code>Spis treści</code>, ale bez tagu i bez kształtu spisu, nie zostanie potraktowany jako stary spis. Zostanie potraktowany jako zwykły slajd, trafi do listy, a nowy spis zostanie wstawiony przed nim.</li>
+<li>Nie obsługuje tytułów z przecinkami w nazwie slajdu w sposób, który by je zachował w łączu. Przecinki w nazwie są usuwane z <code>SubAddress</code>, żeby nie zepsuć parsowania.</li>
+<li>Nie działa w pustej prezentacji. Pokaże Prezentacja jest pusta. Jeśli nie ma innych slajdów do wypisania, pokaże Brak innych slajdów do wypisania.</li>
+</ul></article><article class="macro-card" data-cat="8. Logo, elementy, spis treści, wzorzec" data-cat-id="8-logo-elementy-spis-tresci-wzorzec" data-search="24. wzorzec slajdów 8. logo, elementy, spis treści, wzorzec"><h3 class="macro-title" id="24-wzorzec-slajdow"><span class="num">24</span><span>Wzorzec Slajdów</span><span class="cat-label">8. Logo, elementy, spis treści, wzorzec</span></h3><ul>
+<li><strong>Co robi:</strong> Przechodzi do widoku Wzorca slajdów.</li>
+<li><strong>Jak użyć:</strong> Kliknij przycisk. PowerPoint przełączy się na Wzorzec slajdów. Żeby wrócić, wybierz Widok, Normalny albo kliknij Zamknij widok wzorca.</li>
+<li><strong>Jak działa:</strong> Wysyła klawisze Alt+O, V (<code>SendKeys "%ov"</code>), czyli skrót wstążki Widok, Wzorzec slajdów w polskiej wersji językowej.</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie używa bezpośredniego API (<code>View.SlideMaster</code>). To tylko symulacja klawiszy. Zależy od polskiej wersji językowej, układu wstążki, fokusu okna i wersji PowerPointa.</li>
+<li>Nie działa, jeśli edytujesz tekst albo jesteś w pokazie slajdów. Klawisze mogą wtedy wpisać literę albo nic nie zrobić.</li>
+<li>Nie przechodzi do konkretnego wzorca ani układu. Otwiera widok wzorca ogólnie.</li>
+<li>Nie ma przycisku Powrót. Powrót to standardowy przycisk PowerPointa Zamknij widok wzorca.</li>
+<li>Nie działa, jeśli nie ma aktywnego okna.</li>
+</ul><hr/></article><h2 class="section-title" id="9-formatuj-to-i-slajdy-z-folderu">9. Formatuj tło i slajdy z folderu<a class="anchor" href="#9-formatuj-to-i-slajdy-z-folderu">#</a></h2>
+<article class="macro-card" data-cat="9. Formatuj tło i slajdy z folderu" data-cat-id="9-formatuj-to-i-slajdy-z-folderu" data-search="25. formatuj tło 9. formatuj tło i slajdy z folderu"><h3 class="macro-title" id="25-formatuj-to"><span class="num">25</span><span>Formatuj Tło</span><span class="cat-label">9. Formatuj tło i slajdy z folderu</span></h3><ul>
+<li><strong>Co robi:</strong> Otwiera wbudowane okno Formatuj tło dla bieżącego slajdu. Samo nic nie ustawia, tylko otwiera panel, w którym wybierasz tło ręcznie.</li>
+<li><strong>Jak użyć:</strong> Przejdź na slajd. Kliknij Formatuj Tło. Pojawi się panel Formatuj tło. Tam wybierasz wypełnienie: pełny kolor, gradient, obrazek, wzór albo teksturę, oraz opcje Ukryj grafikę tła i Zastosuj do wszystkich.</li>
+<li><strong>Jak działa:</strong> Woła <code>Application.CommandBars.ExecuteMso "SlideBackgroundFormatDialog"</code>. Jeśli to się nie uda, próbuje zapasowego <code>ExecuteMso "FormatBackground"</code>. Błędy są ukrywane przez <code>On Error Resume Next</code>.</li>
+<li><strong>Makro w kodzie:</strong> <code>FormatujTlo</code></li>
+</ul><pre><code class="language-vba">Public Sub FormatujTlo()
+    On Error Resume Next
+    Application.CommandBars.ExecuteMso "SlideBackgroundFormatDialog"
+    If Err.Number &lt;&gt; 0 Then
+        Err.Clear
+        Application.CommandBars.ExecuteMso "FormatBackground"
+    End If
+    On Error GoTo 0
+End Sub
+</code></pre><ul>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Nie ustawia tła samo. Nie wstawia obrazka jako tła ani nie usuwa tła. Do wstawienia obrazka jako tła służy Obrazek Jako Tło, do usunięcia Usuń Tło.</li>
+<li>Nie formatuje zaznaczonego kształtu. To nie jest Formatuj kształt. Do kształtu służy przycisk Formatuj.</li>
+<li>Nie ma parametrów ani zapamiętywania. Za każdym razem otwiera ten sam panel.</li>
+<li>Jeśli panel się nie otworzy (np. brak fokusu okna albo inny widok), makro wyjdzie cicho, bez komunikatu, przez <code>On Error Resume Next</code>.</li>
+<li>Nie działa w pokazie slajdów. Działa tylko w widoku edycji.</li>
+</ul></article><article class="macro-card" data-cat="9. Formatuj tło i slajdy z folderu" data-cat-id="9-formatuj-to-i-slajdy-z-folderu" data-search="26. utwórz slajdy z folderu 9. formatuj tło i slajdy z folderu"><h3 class="macro-title" id="26-utworz-slajdy-z-folderu"><span class="num">26</span><span>Utwórz Slajdy z Folderu</span><span class="cat-label">9. Formatuj tło i slajdy z folderu</span></h3><ul>
+<li><strong>Makro w kodzie:</strong> <code>UtworzSlajdyZFolderu</code></li>
+<li><strong>Co robi:</strong> Tworzy po jednym slajdzie na każdy obrazek i każde wideo z wybranego folderu, każdy dopasowany do slajdu z zachowaniem proporcji, na czarnym tle. Domyślnie PowerPoint nie ma takiego wsadowego tworzenia slajdów z folderu.</li>
+<li><strong>Jak użyć:</strong><br/>
+  1. Kliknij przycisk.<br/>
+  2. Wybierz, co zrobić z obecną prezentacją: Tak to 1. Utwórz od nowa (usuń wszystkie istniejące slajdy), Nie to 2. Dołącz do istniejącej (dopisz nowe slajdy na końcu), Anuluj to przerwij bez zmian. Domyślnie wybrana jest opcja 1, więc sam Enter usunie wszystkie slajdy. Przed kliknięciem Tak zrób kopię pliku.<br/>
+  3. Wybierz folder w oknie wyboru. Skanowany jest tylko ten folder, bez podfolderów.<br/>
+  4. Czekaj. Na końcu pojawi się komunikat z liczbą znalezionych plików, obrazków, wideo i błędów.</li>
+<li><strong>Jak działa:</strong></li>
+<li>Pytanie na początku to <code>MsgBox</code> Tak / Nie / Anuluj z domyślnym przyciskiem Tak. Anuluj pokazuje Anulowano. Nic nie zmieniono. i wychodzi.</li>
+<li>Wybór folderu to <code>FileDialog(msoFileDialogFolderPicker)</code>. Jeśli nic nie wybierzesz, pokaże Anulowano. Nie wybrano katalogu. i wyjdzie.</li>
+<li>W trybie od nowa usuwa wszystkie slajdy, od końca do początku, przed skanowaniem.</li>
+<li>Skanuje tylko wybrany katalog, bez rekurencji. Zbiera pliki z rozszerzeniami obrazków: <code>JPG</code>, <code>JPEG</code>, <code>PNG</code>, <code>BMP</code>, <code>GIF</code>, <code>TIF</code>, <code>TIFF</code>, <code>WEBP</code>, <code>HEIC</code>, <code>HEIF</code>, <code>JPE</code>, <code>JFIF</code>, oraz wideo: <code>MP4</code>, <code>MOV</code>, <code>AVI</code>, <code>WMV</code>, <code>MKV</code>, <code>MPG</code>, <code>MPEG</code>, <code>M4V</code>, <code>WEBM</code>, <code>3GP</code>. Sprawdzanie rozszerzenia jest bez rozróżniania wielkości liter. Uwaga: komunikat o braku plików wymienia krótszą listę niż kod, kod sprawdza pełną listę powyżej.</li>
+<li>Sortuje pliki naturalnie, po samej nazwie pliku (funkcja <code>KluczNaturalny</code>): każda liczba w nazwie jest dopisywana zerami z lewej do 10 cyfr, więc kolejność to 1, 2, 3, ..., 10, 11, a nie 1, 10, 11, 2. Przykład: <code>kot_2.jpg</code> przed <code>kot_10.jpg</code>. Porównanie bez rozróżniania wielkości liter.</li>
+<li>Dla każdego pliku tworzy na końcu nowy slajd w układzie Pusty i ustawia mu czarne tło (<code>Fill.Solid</code>, RGB 0,0,0), żeby paski przy dopasowaniu wyglądały jak w filmie.</li>
+<li>Obrazek: wstawia jako osadzony (<code>AddPicture</code>, <code>SaveWithDocument = True</code>, rozmiar oryginalny), liczy skalę <code>min(szerokość slajdu / szerokość obrazka, wysokość slajdu / wysokość obrazka)</code>, ustawia nowy rozmiar i centruje. Tryb dopasuj (fit): cały obrazek widoczny, przy innych proporcjach zostają czarne paski. Ustawia <code>LockAspectRatio = True</code>.</li>
+<li>Wideo: proporcje czyta z metadanych pliku przez <code>Shell.Application</code> i <code>GetDetailsOf</code> (kolumny 30-35, szuka zapisu w stylu <code>1920 x 1080</code>). Jeśli się nie uda, przyjmuje 16:9. Wstawia jako obiekt multimedialny (<code>AddMediaObject2</code>), dopasowuje do slajdu z zachowaniem proporcji i centruje. Dodaje efekt odtwarzania po kliknięciu: <code>AddEffect(msoAnimEffectMediaPlay, Trigger:=msoAnimTriggerOnPageClick)</code>. Wideo nie gra samo, tylko po kliknięciu w pokazie.</li>
+<li>Nie dokleja żadnych etykiet, tytułów ani nazw plików na slajdach.</li>
+<li>Na końcu pokazuje komunikat: tryb, katalog, liczba znalezionych plików, liczba slajdów w prezentacji, liczba obrazków, wideo i błędów (pominiętych).</li>
+<li><strong>Limity / czego nie da się:</strong></li>
+<li>Tryb Utwórz od nowa jest nieodwracalny w praktyce. Usuwa wszystkie slajdy bez dodatkowego pytania Czy na pewno. Domyślny przycisk to Tak, więc Enter usuwa wszystko. Zrób kopię przed kliknięciem.</li>
+<li>Nie skanuje podfolderów. Pliki w podfolderach są ignorowane, nawet jeśli mają dobre rozszerzenie.</li>
+<li>Nie obsługuje plików audio (np. <code>MP3</code>, <code>WAV</code>), dokumentów (<code>PDF</code>, <code>DOCX</code>, <code>XLSX</code>) ani plików bez rozszerzenia. Takie pliki są pomijane, bez komunikatu.</li>
+<li>Nie zapisuje tagów źródła. W przeciwieństwie do Wstaw plik (z pamięcią) nie zapisuje <code>OriginalFileName</code>, <code>OriginalFilePath</code> ani <code>SourceURL</code>. Odczytaj dane pliku i Odczytaj historię plików tych slajdów nie zobaczą.</li>
+<li>Nie wstawia nazwy pliku na slajd. Po utworzeniu nie widać, z którego pliku jest slajd, chyba że poznasz po treści.</li>
+<li>Błąd wstawiania nie usuwa pustego slajdu. Slajd jest tworzony przed wstawianiem, więc plik, którego PowerPoint nie obsłuży (np. <code>HEIC</code>, <code>MKV</code>, <code>WEBM</code> w danej wersji), zostawi pusty czarny slajd. Licznik błędów go policzy, ale slajd zostanie.</li>
+<li>Licznik Utworzono slajdów w komunikacie końcowym to <code>Slides.Count</code> całej prezentacji. W trybie Dołącz do istniejącej wlicza też stare slajdy, a nie tylko nowe.</li>
+<li>Proporcje wideo zależą od metadanych Windows. Jeśli Eksplorator nie zwróci wymiarów, makro przyjmie 16:9 i wideo o innych proporcjach może zostać źle dopasowane.</li>
+<li>Wideo gra tylko po kliknięciu. Nie ma autoplay ani odtwarzania automatycznego po przejściu slajdu.</li>
+<li>Sortowanie jest sortowaniem bąbelkowym. Przy bardzo dużym folderze (setki plików) może chwilę potrwać. Nie ma paska postępu ani przycisku Anuluj w trakcie tworzenia.</li>
+<li>Nie działa bez otwartej prezentacji. Nie sprawdza, czy prezentacja jest zapisana, i nie wymaga zapisanej ścieżki.</li>
+<li>Czarne tło to tło pojedynczego slajdu, nie wzorzec. Jeśli zmienisz wzorzec, te slajdy nadal będą miały czarne tło.</li>
+</ul><hr/></article><h2 class="section-title" id="czego-nie-da-sie-zrobic-limity-ogolne">Czego nie da się zrobić: limity ogólne<a class="anchor" href="#czego-nie-da-sie-zrobic-limity-ogolne">#</a></h2>
+<ul>
+<li><strong>Nie ma wersji na macOS, na telefon ani na PowerPoint Online.</strong> Cały dodatek to VBA + Windows API. W przeglądarce i na Macu nie zadziała.</li>
+<li><strong>Nie ma cofania dla wszystkiego.</strong> Cofnij (Ctrl+Z) działa dla części operacji na kształtach, ale nie przywróci wiarygodnie: usuniętych przejść, tła, zamiany kształtu na PNG, usuniętej siatki po zapisaniu ani masowej zamiany po zapisaniu i zamknięciu.</li>
+<li><strong>Nie ma zapamiętywania między sesjami.</strong> Zapamiętana szerokość, wysokość, rozmiar i ostatnie pary zamiany trzymane są w zmiennych modułu. Po restarcie PowerPointa znikają.</li>
+<li><strong>Nie ma pracy w tle ani wsadowej na wielu plikach.</strong> Każde makro działa na bieżącej prezentacji. Nie przetworzy folderu z prezentacjami. Wyjątek to Utwórz Slajdy z Folderu, które przetwarza folder z obrazkami i wideo, ale tylko do jednej bieżącej prezentacji.</li>
+<li><strong>Nie ma obsługi błędów z komunikatem dla wszystkiego.</strong> Część makr używa <code>On Error Resume Next</code> i wychodzi cicho. Jeśli przycisk nic nie robi, to często oznacza ukryty błąd, brak formularza albo brak zaznaczenia.</li>
+<li><strong>Nie ma ochrony przed nadpisaniem.</strong> Eksport nadpisuje pliki o tych samych nazwach (<code>Slajd_01.pdf</code> itd.) bez pytania. Tło nadpisuje poprzednie tło. Siatka usuwa starą siatkę. Spis treści usuwa stare slajdy spisu. Utwórz Slajdy z Folderu w trybie od nowa usuwa wszystkie slajdy.</li>
+<li><strong>Nie ma logów.</strong> Nie ma pliku dziennika z tym, co makro zrobiło. Jedyny ślad to komunikaty na ekranie i <code>_info.txt</code> przy wypakowaniu elementów.</li>
+<li><strong>Nie da się odzyskać źródła pliku, który nie był wstawiony tym dodatkiem.</strong> Jeśli plik był wstawiony standardowo, jego prawdziwa nazwa jest już stracona. Dodatek nie czyta historii Eksploratora ani przeglądarki wstecz.</li>
+<li><strong>Nie da się wstawić pliku jako linku z pamięcią.</strong> Wstawianie zawsze osadza plik (<code>SaveWithDocument = True</code>), nie linkuje. Jeśli chcesz link, musisz użyć standardowego Wstawiania, ale wtedy bez tagów.</li>
+<li><strong>Nie da się zamienić wideo na tło, wideo online na PNG ani dźwięku na obrazek.</strong> Te ścieżki są celowo zablokowane, bo PowerPoint ich nie obsługuje.</li>
+<li><strong>Nie da się wyciągnąć tekstu z obrazka ani z pliku OLE.</strong> Wypakowanie elementów nie robi OCR i nie otwiera osadzonych dokumentów.</li>
+<li><strong>Nie da się ustawić tła ani logo we wzorcu tym dodatkiem.</strong> Tło to tło slajdu, logo to kształt na slajdzie. Wzorzec trzeba edytować ręcznie w widoku Wzorca slajdów.</li>
+<li><strong>Nie da się wymusić eksportu MP4 z wideo tym przyciskiem.</strong> Przycisk Eksportuj Do Wideo MP4 blokuje wideo. Jeśli musisz wyeksportować prezentację z wideo, użyj wbudowanego eksportu PowerPointa ręcznie albo przycisku Eksportuj Slajdy Pojedynczo (z ryzykiem słabej jakości).</li>
+<li><strong>Nie da się otworzyć panelu Formatuj tło i jednocześnie ustawić tła jednym kliknięciem.</strong> Przycisk Formatuj Tło tylko otwiera panel. Ustawienie tła to osobna ręczna czynność w panelu.</li>
+<li><strong>Nie da się utworzyć slajdów z folderu z zachowaniem źródła pliku.</strong> Przycisk Utwórz Slajdy z Folderu nie zapisuje tagów źródła, nie skanuje podfolderów i w trybie od nowa usuwa wszystkie slajdy bez dodatkowego potwierdzenia.</li>
+</ul>
+<hr/>
+<h2 class="section-title" id="uwagi-dla-deweloperow">Uwagi dla deweloperów<a class="anchor" href="#uwagi-dla-deweloperow">#</a></h2>
+<article class="macro-card" data-cat="Uwagi dla deweloperów" data-cat-id="uwagi-dla-deweloperow" data-search="ribbonx i przechwytywanie wklejania uwagi dla deweloperów"><h3 class="macro-title" id="ribbonx-i-przechwytywanie-wklejania">RibbonX i przechwytywanie wklejania</h3><p>Jeśli używasz przechwytywania wklejania, w RibbonX musi być:</p><pre><code class="language-xml">&lt;command idMso="Paste" onAction="PrzechwycWklejanie" /&gt;
+</code></pre><p>i procedura musi mieć nagłówek bez <code>control As IRibbonControl</code>:</p><pre><code class="language-vba">Public Sub PrzechwycWklejanie()
+</code></pre><p>a nie:</p><pre><code class="language-vba">Sub PrzechwycWklejanie(control As IRibbonControl, ByRef cancelDefault As Boolean)
+</code></pre><p>Inaczej przechwytywanie nie zadziała. To samo dotyczy innych procedur wołanych z wstążki bez <code>control</code>.</p></article><article class="macro-card" data-cat="Uwagi dla deweloperów" data-cat-id="uwagi-dla-deweloperow" data-search="makra a lista makr (alt+f8) uwagi dla deweloperów"><h3 class="macro-title" id="makra-a-lista-makr-altf8">Makra a lista makr (Alt+F8)</h3><p>Jeśli wyciągniesz kod z <code>.ppam</code> i wkleisz go do <code>.pptx</code> albo <code>.pptm</code>, makra mogą nie pojawić się na liście Alt+F8, dopóki nie usuniesz z nagłówków <code>(control As IRibbonControl)</code>.</p><p>Jeśli procedura ma nagłówek w stylu:</p><pre><code class="language-vba">Sub PokazHistoriePlikow(Optional control As IRibbonControl)
+</code></pre><p>to żeby była widoczna na liście, wstaw wrapper:</p><pre><code class="language-vba">Sub PokazHistoriePlikow()
+    PokazHistoriePlikow
+End Sub
+</code></pre></article><article class="macro-card" data-cat="Uwagi dla deweloperów" data-cat-id="uwagi-dla-deweloperow" data-search="własne ikony i edytor wstążki uwagi dla deweloperów"><h3 class="macro-title" id="wasne-ikony-i-edytor-wstazki">Własne ikony i edytor wstążki</h3><ul>
+<li>Do edycji wstążki: Office RibbonX Editor.</li>
+<li>Własne ikony: ustaw <code>idMso=""</code> na ikonę z galerii Office 2010 Add-In: Icons Gallery.</li>
+<li>Ikony w tym dodatku używają wbudowanych <code>idMso</code>. Jeśli zmienisz <code>idMso</code>, ikona może zniknąć.</li>
+</ul></article><article class="macro-card" data-cat="Uwagi dla deweloperów" data-cat-id="uwagi-dla-deweloperow" data-search="jak wyciągnąć kod vba z pliku .ppam uwagi dla deweloperów"><h3 class="macro-title" id="jak-wyciagnac-kod-vba-z-pliku-ppam">Jak wyciągnąć kod VBA z pliku <code>.ppam</code></h3><pre><code class="language-bash">pip install oletools
+olevba "sciezka\do\pliku.ppam" &gt; kod_vba.txt
+</code></pre><p>albo:</p><pre><code class="language-bash">olevba -c "sciezka\do\pliku.ppam" &gt; kod_vba.txt
+</code></pre><p>albo z pliku <code>vbaProject.bin</code> wyciągniętego ze środka archiwum <code>.ppam</code> (<code>.ppam</code> to ZIP):</p><pre><code class="language-bash">olevba -c "sciezka\do\vbaProject.bin" &gt; kod_vba.txt
+</code></pre></article><article class="macro-card" data-cat="Uwagi dla deweloperów" data-cat-id="uwagi-dla-deweloperow" data-search="inny prosty sposób na pliki użyte w prezentacji uwagi dla deweloperów"><h3 class="macro-title" id="inny-prosty-sposob-na-pliki-uzyte-w-prezentacji">Inny prosty sposób na pliki użyte w prezentacji</h3><p>Jeśli chcesz tylko dostać się do plików użytych w prezentacji, bez dodatku: zmień rozszerzenie pliku z <code>.pptx</code> na <code>.zip</code>, wypakuj archiwum i zajrzyj do podkatalogu <code>MEDIA</code> (w środku <code>ppt\media\</code>). Dostaniesz oryginalne obrazki, wideo i audio, ale bez nazw kształtów, bez tekstów i bez informacji, który plik jest na którym slajdzie. Dodatek robi to samo, ale z nazwami i podziałem na slajdy.</p><hr/></article><h2 class="section-title" id="licencja-i-kontakt">Licencja i kontakt<a class="anchor" href="#licencja-i-kontakt">#</a></h2>
+<p>Dodatek jest udostępniony tak, jak jest, bez gwarancji. Przed użyciem na ważnej prezentacji przetestuj go na kopii.</p>
+<p>Jeśli znajdziesz błąd, dopisz: wersję PowerPointa, wersję Windows, dokładny przycisk, co było zaznaczone i co się pojawiło na ekranie. Bez tego trudno odtworzyć błąd, bo część makr wychodzi cicho.</p>
+</main>
+</div>
+
+<footer>Jednoplikowa wersja README — wszystkie obrazki pochodzą z linków GitHub z oryginalnego pliku (user-attachments). Dodatek jest udostępniony tak, jak jest, bez gwarancji. Przed użyciem na ważnej prezentacji przetestuj go na kopii.</footer>
+
+<div class="lightbox" id="lightbox"><button onclick="closeLB()">✕ Zamknij</button><img id="lbImg" alt=""></div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Góra</button>
+
+<script>
+const toc=document.getElementById('toc');
+const heads=[...document.querySelectorAll('#content h2, #content article h3')];
+heads.forEach(h=>{
+  const a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent.replace('#','').trim(); a.className=h.tagName==='H3'?'lvl3':''; a.dataset.target=h.id; toc.appendChild(a);
+});
+const tocLinks=[...toc.querySelectorAll('a')];
+function setActive(){let cur=''; heads.forEach(h=>{if(h.getBoundingClientRect().top<140) cur=h.id}); tocLinks.forEach(a=>a.classList.toggle('active',a.dataset.target===cur));}
+window.addEventListener('scroll',setActive,{passive:true}); setActive();
+const search=document.getElementById('search'); const countEl=document.getElementById('resultCount');
+let activeFilter='all';
+function apply(){
+  const q=(search.value||'').toLowerCase().trim();
+  let shown=0;
+  document.querySelectorAll('#content article.macro-card').forEach(card=>{
+    const text=card.textContent.toLowerCase();
+    const okQ=!q||text.includes(q);
+    const okF=activeFilter==='all'||card.dataset.catId===activeFilter;
+    const show=okQ&&okF; card.style.display=show?'':'none'; if(show) shown++;
+  });
+  // hide/show h2 sections without visible cards when filtering/searching
+  document.querySelectorAll('#content h2').forEach(h2=>{
+    if(!q && activeFilter==='all'){h2.style.display=''; return;}
+    // find next cards until next h2
+    let n=h2.nextElementSibling, any=false;
+    while(n && n.tagName!=='H2'){ if(n.classList && n.classList.contains('macro-card') && n.style.display!=='none') any=true; n=n.nextElementSibling; }
+    // sections without cards (Wymagania etc) keep visible unless searching and not matching
+    const isMacroSection = ['1-wymiary','2-eksport','3-pliki','4-tekst','5-obraz','6-siatka','7-formatuj','8-logo','9-formatuj'].some(p=>h2.id.startsWith(p));
+    if(isMacroSection){ h2.style.display=any?'':'none'; }
+    else if(q){ h2.style.display=h2.textContent.toLowerCase().includes(q)?'':'none'; }
+  });
+  countEl.textContent = (q||activeFilter!=='all') ? `Pokazano przycisków: ${shown}  •  kliknij przycisk w spisie, aby przejść do opisu.` : '';
+}
+search.addEventListener('input',apply);
+document.addEventListener('keydown',e=>{ if(e.key==='/' && document.activeElement!==search){e.preventDefault(); search.focus();} if(e.key==='Escape') closeLB(); });
+document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); activeFilter=c.dataset.filter; apply();
+  if(activeFilter!=='all'){ document.getElementById(activeFilter)?.scrollIntoView({behavior:'smooth'}); }
+}));
+// lightbox
+const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg');
+document.querySelectorAll('img').forEach(im=>im.addEventListener('click',()=>{ lbImg.src=im.src; lbImg.alt=im.alt; lb.classList.add('open'); }));
+function closeLB(){ lb.classList.remove('open'); } lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+// copy buttons for code
+document.querySelectorAll('pre').forEach(pre=>{
+  const b=document.createElement('button'); b.textContent='📋 Kopiuj'; b.style.cssText='position:absolute;top:8px;right:8px;background:#fff;border:0;padding:6px 10px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px';
+  pre.style.position='relative'; pre.appendChild(b); b.onclick=()=>{ navigator.clipboard.writeText(pre.innerText.replace('📋 Kopiuj','')); b.textContent='✓ Skopiowano'; setTimeout(()=>b.textContent='📋 Kopiuj',1500); };
+});
+</script>
+</body>
+</html>
