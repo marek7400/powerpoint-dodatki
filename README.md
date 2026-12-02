@@ -2,7 +2,7 @@
 
 # PowerPoint - DODATKI (Moje Makra)
 
-Dodatki VBA do PowerPointa: wstążka **Moje Makra** z 26 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła i tworzenia slajdów z folderu.
+Dodatki VBA do PowerPointa: wstążka **Moje Makra** z 27 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła, tworzenia slajdów z folderu i dopasowywania obrazów do siatki.
 
 Działa na Windows. Testowane na PowerPoint 2019.
 
@@ -26,6 +26,7 @@ Działa na Windows. Testowane na PowerPoint 2019.
 - [7. Formatuj i tło slajdu](#7-formatuj-i-tło-slajdu)
 - [8. Logo, elementy, spis treści, wzorzec](#8-logo-elementy-spis-treści-wzorzec)
 - [9. Formatuj tło i slajdy z folderu](#9-formatuj-tło-i-slajdy-z-folderu)
+- [10. Dopasuj obrazy do siatki](#10-dopasuj-obrazy-do-siatki)
 - [Czego nie da się zrobić: limity ogólne](#czego-nie-da-się-zrobić-limity-ogólne)
 - [Uwagi dla deweloperów](#uwagi-dla-deweloperów)
 
@@ -71,6 +72,7 @@ Kilka przycisków niszczy dane w sposób nieodwracalny albo trudny do cofnięcia
 - **Logo Wszędzie / Usuń Tło / Siatka** usuwają kształty po nazwie.
 - **Utwórz Slajdy z Folderu** w trybie Utwórz od nowa usuwa wszystkie istniejące slajdy. Domyślny przycisk w oknie wyboru to Tak, więc sam Enter usuwa wszystko.
 - **Utwórz Spis Treści** usuwa całe stare slajdy spisu i buduje je od nowa. Wszystko, co dopisałeś ręcznie na slajdzie spisu, zniknie.
+- **Dopasuj Obrazy do Siatki** nadpisuje pozycję, rozmiar, obrót i przycięcie wszystkich obrazków na bieżącym slajdzie. Oryginalne ustawienia kadru przepadną.
 
 Zasada: przed tymi operacjami zrób kopię pliku (Ctrl+C, Ctrl+V w Eksploratorze plików) i pracuj na kopii. Cofnij (Ctrl+Z) nie zawsze przywróci wszystko, a w przypadku tła i przejść cofnięcie jest zawodne.
 
@@ -108,6 +110,7 @@ Kolejność przycisków na wstążce **Moje Makra**, od lewej do prawej:
 | 24 | Wzorzec Slajdów | `PrzejdzDoWidokuWzorcaSlajdow` |
 | 25 | Formatuj Tło | `FormatujTlo` |
 | 26 | Utwórz Slajdy z Folderu | `UtworzSlajdyZFolderu` |
+| 27 | Dopasuj Obrazy do Siatki | `DopasujObrazyDoSiatkiWierzch` |
 
 Poniżej każdy przycisk jest opisany osobno, w tej samej kolejności: co robi, jak użyć, co się stanie i czego się nie da.
 
@@ -441,6 +444,7 @@ To jest serce dodatku do porządkowania źródeł. PowerPoint domyślnie niszczy
 - **Kolory:** 1 - Czerwony (220,50,50), 2 - Niebieski (0,120,215), 3 - Zielony (30,150,70), 4 - Pomarańczowy (235,120,0), 5 - Żółty (255,220,0), 6 - Biały, 7 - Fioletowy, 8 - Cyjan, 9 - Szary, 10 - Czarny.
 - **Grubość:** 1 - 1 px, 2 - 1,5 px, 3 - 2 px, 4 - 3 px, 5 - 4 px (domyślnie), 6 - 6 px. Własna wartość od 0 do 100 px. Przeliczenie px na punkty: `pt = px * 0.75` (przy 96 DPI).
 - **Jak działa:** Najpierw usuwa starą siatkę z tego slajdu (kształty o nazwie `SiatkaWierzch`). Potem dodaje linie `AddLine` dla każdej wewnętrznej linii pionowej i poziomej. Każda linia ma kolor, grubość i przezroczystość 0.35. Każda linia jest wysyłana na wierzch (`BringToFront`).
+- **Współpraca z przyciskiem 27:** Linie mają nazwę `SiatkaWierzch`, więc przycisk Dopasuj Obrazy do Siatki potrafi je policzyć i zaproponować ten sam układ jako domyślny. Nie musisz wpisywać siatki ręcznie, jeśli najpierw narysowałeś ją tym przyciskiem.
 - **Limity / czego nie da się:**
   - Nie działa na wszystkich slajdach naraz. Tylko na bieżącym. Na każdym slajdzie musisz kliknąć osobno.
   - Nie jest prowadnicą PowerPointa. To są zwykłe kształty linii. Nie ma przyciągania do nich. Obiekty nie będą się do nich przyciągać.
@@ -708,6 +712,45 @@ End Sub
 
 ---
 
+## 10. Dopasuj obrazy do siatki
+
+### 27. Dopasuj Obrazy do Siatki
+
+- **Makro w kodzie:** `DopasujObrazyDoSiatkiWierzch`
+- **Co robi:** Układa wszystkie obrazki na bieżącym slajdzie w równej siatce, po jednym obrazku w jednej komórce, z zachowaniem proporcji. Każdy obrazek jest wyśrodkowany w swojej komórce. Tryb dopasuj (fit): cały obrazek jest widoczny, bez przycinania i bez rozciągania, więc przy innych proporcjach niż komórka w komórce zostaną puste marginesy.
+- **Jak użyć:**
+  1. Przejdź na slajd z obrazkami. Jeśli chcesz, najpierw kliknij Siatka i narysuj siatkę na tym slajdzie, makro samo ją wykryje i zaproponuje ten sam układ.
+  2. Kliknij Dopasuj Obrazy do Siatki.
+  3. Wybierz siatkę: jeśli siatka została wykryta, potwierdź zaproponowany układ albo wpisz inny. Jeśli nie została wykryta, wpisz numer 1-11 albo własny układ, np. `3x2`. Domyślnie 1, czyli 3x2.
+  4. Podaj wewnętrzny odstęp wokół obrazka w punktach (pt). Domyślnie 0. Odstęp jest odejmowany z każdej strony komórki.
+  5. Wybierz sortowanie: 1 - Po pozycji na slajdzie, 2 - Alfabetycznie / numerycznie po nazwie. Domyślnie 1.
+  6. Obrazki wskoczą do komórek. Siatka, jeśli była narysowana, zostanie na miejscu.
+- **Preset siatki:** Te same co w przycisku Siatka: 1 - 3x2 (domyślna), 2 - 2x2, 3 - 3x3, 4 - 4x2, 5 - 4x3, 6 - 4x4, 7 - 6x3, 8 - 8x4, 9 - 12x6, 10 - 16x9, 11 - 32x18. Własny układ rozumie `5x3`, `5 x 3`, `5*3`, `5×3` i wielką literę `X`, np. `5X3`. Uwaga: sam numer `1` to preset 3x2, a nie siatka 1x1. Żeby dostać 1x1, wpisz `1x1`. Własny układ dopuszcza od 1x1 do 50x50.
+- **Jak działa:**
+  - Zbiera tylko obrazki z bieżącego slajdu: kształty o typie `msoPicture` albo `msoLinkedPicture`, z pominięciem kształtów o nazwie `SiatkaWierzch`. Jeśli na slajdzie nie ma ani jednego takiego obrazka, pokaże Na aktywnym slajdzie nie znaleziono żadnych obrazów. i wyjdzie.
+  - Wykrywa siatkę z linii: liczy kształty o nazwie `SiatkaWierzch`. Linia, której `Width < Height`, to linia pionowa, linia, której `Height < Width`, to linia pozioma. Liczba kolumn to liczba linii pionowych + 1, liczba wierszy to liczba linii poziomych + 1. Nie sprawdza, gdzie dokładnie stoją linie ani czy są równo rozstawione, tylko je liczy. Jeśli siatka była zgrupowana, rozgrupowana albo ręcznie przemianowana, nie zostanie wykryta.
+  - Siatka dzieli cały slajd od krawędzi do krawędzi, bez marginesów zewnętrznych. Szerokość komórki to `szerokość slajdu / liczba kolumn`, wysokość komórki to `wysokość slajdu / liczba wierszy`. Wewnętrzny rozmiar komórki to komórka minus 2 razy odstęp (po odstępie z każdej strony). Jeśli po odjęciu odstępu zostanie 2 pt albo mniej w którymś wymiarze, makro pokaże Podany odstęp jest zbyt duży dla wybranej siatki. i wyjdzie bez zmian.
+  - Sortuje obrazki przed ułożeniem. Tryb 1, po pozycji: porównuje środek obrazka, wierszami od góry do dołu i w wierszu od lewej do prawej, z tolerancją 60 pt na środek w pionie. Jeśli środki dwóch obrazków różnią się w pionie o więcej niż 60 pt, wyżej jest ten wyżej, jeśli o 60 pt albo mniej, decyduje pozycja w poziomie. Tryb 2, naturalnie po nazwie: porównuje prefiks nazwy bez rozróżniania wielkości liter, a potem pierwszą liczbę w nazwie jako liczbę, więc kolejność to 1, 2, ..., 10, a nie 1, 10, 2. Przy tym samym prefiksie nazwa bez liczby jest przed nazwą z liczbą. Akceptuje też wpisanie `alfabetycznie` albo `numerycznie` zamiast `2`.
+  - Dla każdego obrazka, po kolei, liczy komórkę: wiersz `(i - 1) \ liczba kolumn`, kolumna `(i - 1) Mod liczba kolumn`, i środek komórki. Potem zeruje obrót (`Rotation = 0`) i przycięcie (`CropLeft / CropTop / CropRight / CropBottom = 0`), ustawia `LockAspectRatio = True`, liczy skalę `min(wewnętrzna szerokość komórki / szerokość obrazka, wewnętrzna wysokość komórki / wysokość obrazka)` i skaluje przez `ScaleWidth`, a na końcu centruje środek obrazka dokładnie w środku komórki.
+  - Siatki nie rusza: linii `SiatkaWierzch` nie przesuwa, nie usuwa ani nie zmienia ich kolejności warstw. Jeśli siatka była na wierzchu, po ułożeniu obrazków nadal będzie na wierzchu.
+- **Limity / czego nie da się:**
+  - Nie działa na wszystkich slajdach naraz. Tylko na bieżącym. Na każdym slajdzie musisz kliknąć osobno.
+  - Nie bierze obrazków w grupie, obrazków w symbolach zastępczych, wykresów, SmartArt, kształtów z wypełnieniem obrazkiem ani wideo. Liczy tylko kształty najwyższego poziomu o typie `msoPicture` albo `msoLinkedPicture`. Obrazek w grupie zostanie pominięty, nawet jeśli go widać na slajdzie.
+  - Nie przycina i nie wypełnia komórki. To jest tryb dopasuj, a nie okładka. Jeśli obrazek ma inne proporcje niż komórka, w komórce zostaną puste pasy. Żeby wypełnić komórkę, użyj Wypełnij i Przesuń Kadr na pojedynczym obrazku.
+  - Nie zachowuje oryginalnej pozycji, rozmiaru, obrotu ani przycięcia. Wszystko jest nadpisywane. Oryginalny kadr przepada, jeśli nie masz kopii prezentacji. Cofnij (Ctrl+Z) przywróci zmiany tylko do zapisania i zamknięcia, tak jak przy innych operacjach na kształtach.
+  - Nie ma marginesów zewnętrznych ani różnego odstępu z każdej strony. Komórki zaczynają się od krawędzi slajdu, a jeden odstęp wewnętrzny dotyczy wszystkich czterech stron każdego obrazka.
+  - Nie ma podglądu. Nie zobaczysz układu przed zastosowaniem. Dopiero po kliknięciu obrazki wskoczą do komórek.
+  - Nie ma ponowienia przy błędnym wpisie. Puste okno siatki albo odstępu przerywa makro, błędny format siatki albo odstęp poza zakresem 0-200 pt pokazuje komunikat i przerywa makro. Żeby spróbować jeszcze raz, musisz kliknąć przycisk od nowa. Wyjątek to sortowanie: puste okno albo Anuluj w oknie sortowania nie przerywa, tylko wybiera tryb 1, po pozycji.
+  - Sortowanie po pozycji ma sztywną tolerancję 60 pt. Przy bardzo gęstej siatce i małych komórkach dwa różne wiersze mogą wpaść w tę tolerancję i zostać potraktowane jako jeden wiersz. Przy bardzo rozrzuconych obrazkach wiersz może zostać podzielony.
+  - Sortowanie naturalne patrzy tylko na pierwszą liczbę w nazwie. Kolejne liczby w nazwie nie mają znaczenia, a przy tym samym prefiksie i tej samej liczbie decyduje zwykłe porównanie całej nazwy.
+  - Jeśli obrazków jest więcej niż komórek, nadmiarowe obrazki zostaną bez zmian, a makro pokaże komunikat z liczbą obrazków i liczbą komórek i przerwie pętlę. Jeśli obrazków jest mniej niż komórek, puste komórki zostaną puste. Nie ma wypełniania ani duplikowania.
+  - Nie sprawdza, czy obrazek jest ukryty. Ukryty obrazek też zostanie zebrany, posortowany i ułożony w komórce, i może zająć komórkę widocznemu obrazkowi.
+  - Nie działa bez aktywnego okna ani aktywnego slajdu. W takim przypadku wychodzi cicho, bez komunikatu.
+  - Zostawia `LockAspectRatio = True`. Jeśli wcześniej było wyłączone, zostanie włączone.
+  - Nie zapisuje ustawień. Za każdym razem pytasz od nowa o siatkę, odstęp i sortowanie.
+
+---
+
 ## Czego nie da się zrobić: limity ogólne
 
 - **Nie ma wersji na macOS, na telefon ani na PowerPoint Online.** Cały dodatek to VBA + Windows API. W przeglądarce i na Macu nie zadziała.
@@ -725,6 +768,8 @@ End Sub
 - **Nie da się wymusić eksportu MP4 z wideo tym przyciskiem.** Przycisk Eksportuj Do Wideo MP4 blokuje wideo. Jeśli musisz wyeksportować prezentację z wideo, użyj wbudowanego eksportu PowerPointa ręcznie albo przycisku Eksportuj Slajdy Pojedynczo (z ryzykiem słabej jakości).
 - **Nie da się otworzyć panelu Formatuj tło i jednocześnie ustawić tła jednym kliknięciem.** Przycisk Formatuj Tło tylko otwiera panel. Ustawienie tła to osobna ręczna czynność w panelu.
 - **Nie da się utworzyć slajdów z folderu z zachowaniem źródła pliku.** Przycisk Utwórz Slajdy z Folderu nie zapisuje tagów źródła, nie skanuje podfolderów i w trybie od nowa usuwa wszystkie slajdy bez dodatkowego potwierdzenia.
+- **Nie da się dopasować do siatki obrazków w grupie, symboli zastępczych, wideo ani kształtów.** Przycisk Dopasuj Obrazy do Siatki bierze tylko obrazki najwyższego poziomu (`msoPicture` / `msoLinkedPicture`) na bieżącym slajdzie.
+- **Nie da się dopasować do siatki z marginesami zewnętrznymi ani z wypełnieniem komórki.** Przycisk Dopasuj Obrazy do Siatki dzieli cały slajd od krawędzi do krawędzi i dopasowuje obrazek do komórki bez przycinania, więc przy innych proporcjach zostają puste pasy.
 
 ---
 
