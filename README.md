@@ -1,7 +1,7 @@
 <img width="1920" height="176" alt="PowerPoint 2019 Moje Makra9" src="https://github.com/user-attachments/assets/5b0c8dd2-e5f0-498f-862c-19a397947b61" />
 
 
-# PowerPoint - DODATKI (Moje Makra)
+# PowerPoint - DODATKI 
 
 Dodatki VBA do PowerPointa: wstążka **Moje Makra** z 27 przyciskami do wyrównywania wymiarów, eksportu, wstawiania plików z pamięcią źródła, pracy z obrazem i tłem, logo, spisu treści, porządkowania slajdów, formatowania tła, tworzenia slajdów z folderu i dopasowywania obrazów do siatki.
 
