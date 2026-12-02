@@ -1,4 +1,5 @@
-<img width="1920" height="171" alt="PowerPoint 2019 Moje Makra8" src="https://github.com/user-attachments/assets/554d480c-cbec-4d7b-8c70-1a999fb3d5c8" />
+<img width="1920" height="176" alt="PowerPoint 2019 Moje Makra9" src="https://github.com/user-attachments/assets/5b0c8dd2-e5f0-498f-862c-19a397947b61" />
+
 
 # PowerPoint - DODATKI (Moje Makra)
 
